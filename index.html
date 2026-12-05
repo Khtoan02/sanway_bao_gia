@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap" rel="stylesheet">
   <script src="app_data.js"></script>
 
   <script>
@@ -342,7 +342,8 @@
       }
       .no-print { display: none !important; }
       .print-only { display: block !important; }
-      #erpAppShell, #erpMainContent, #sectionForm, #workspaceSplitGrid, #sectionPreview, #livePreviewViewport, #pagesContainer {
+      #erpAppShell, #erpMainContent, #sectionForm, #workspaceSplitGrid, #sectionPreview, #livePreviewViewport, #pagesContainer,
+      #sectionLabels, #labelWorkspaceGrid, #labelPreviewPanel, #labelLiveViewport, #labelPagesContainer {
         display: block !important;
         position: static !important;
         width: 100% !important;
@@ -355,6 +356,11 @@
         box-shadow: none !important;
         background: transparent !important;
         overflow: visible !important;
+      }
+
+      #sectionForm.hidden,
+      #sectionLabels.hidden {
+        display: none !important;
       }
       
       .a4-page {
@@ -439,6 +445,667 @@
 
     .safe-bottom-bar {
       padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* ==================== SANWAY PREMIUM PRODUCT & INSPECTION LABEL STUDIO ==================== */
+    .label-a4-scale-wrapper {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      overflow: hidden;
+      margin: 0 auto 18px auto;
+    }
+
+    .label-a4-page {
+      width: 210mm;
+      height: 297mm;
+      max-height: 297mm;
+      padding: 6.5mm 7mm;
+      background: #FFFFFF;
+      box-shadow: 0 12px 32px -6px rgba(15, 23, 42, 0.28), 0 4px 12px -2px rgba(15, 23, 42, 0.14);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      flex-shrink: 0;
+      transform-origin: top center;
+    }
+
+    .label-a4-grid {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      justify-content: center;
+      align-content: start;
+      gap: 2.8mm;
+    }
+
+    /* DUAL ZOOMED HERO STAGE (XEM 2 TEM CẠNH NHAU ĐỂ THẤY RÕ ĐÓNG DẤU TỰ NHIÊN CAO/THẤP & XOAY TRÁI/PHẢI) */
+    .label-zoom-stage {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px 12px;
+      background: radial-gradient(circle at 20% 20%, rgba(214, 40, 40, 0.06), transparent 45%),
+                  radial-gradient(circle at 80% 80%, rgba(15, 23, 42, 0.06), transparent 45%),
+                  #E8EEF5;
+      border-radius: 1rem;
+      overflow: hidden;
+    }
+    .label-zoom-pair {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      transform-origin: center center;
+    }
+    .label-zoom-card-wrap {
+      box-shadow: 0 16px 36px -10px rgba(15, 23, 42, 0.26), 0 4px 10px -2px rgba(15, 23, 42, 0.12);
+      border-radius: 3px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    /* BASE LUXURY SANWAY LABEL CARD */
+    .sw-label-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      color: #0F172A;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      isolation: isolate;
+    }
+
+    /* CUT BORDER STYLES */
+    .sw-cut-solid  { border: 0.85px solid #94A3B8; border-radius: 2.5px; }
+    .sw-cut-dashed { border: 0.85px dashed #64748B; border-radius: 2px; }
+    .sw-cut-none   { border: 0.45px solid #E2E8F0; border-radius: 2px; }
+
+    /* LEFT STRUCTURAL BRAND ACCENT BAR (ECHOING SANWAY RED + GRAPHITE TRIANGLE) */
+    .sw-left-accent {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, #D62828 0%, #B91C1C 60%, #0F172A 60%, #1E293B 100%);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    /* ANTI-COUNTERFEIT SUBTLE SECURITY MICRO-PATTERN + DIAGONAL SHEEN */
+    .sw-security-mesh {
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(-32deg, rgba(15, 23, 42, 0.018) 0px, rgba(15, 23, 42, 0.018) 1px, transparent 1px, transparent 7px),
+        radial-gradient(rgba(15, 23, 42, 0.045) 0.55px, transparent 0.55px);
+      background-size: auto, 5.5px 5.5px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* LOGO CHÌM (WATERMARK SANWAY TINH TẾ TRONG NỀN VÙNG NỘI DUNG) */
+    .sw-label-watermark {
+      position: absolute;
+      top: 53%;
+      left: 35%;
+      transform: translate(-50%, -50%);
+      width: 30%;
+      max-height: 64%;
+      object-fit: contain;
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+      filter: grayscale(100%) contrast(1.16);
+    }
+
+    /* HEADER BAR — STYLE 1: EXECUTIVE SANWAY (KIẾN TRÚC LƯỠI CẮT KÉP ĐỎ - BẠC - THAN CHÌ CAO CẤP) */
+    .sw-label-header {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 20.5px;
+      flex-shrink: 0;
+      background: linear-gradient(100deg, #0B1120 0%, #1E293B 64%, #0F172A 100%);
+      border-bottom: 1.5px solid #D62828;
+      padding: 0 8px 0 9px;
+      color: #FFFFFF;
+      gap: 6px;
+      overflow: hidden;
+    }
+    .sw-label-header::before {
+      content: '';
+      position: absolute;
+      right: calc(30% - 2px);
+      top: 0;
+      bottom: 0;
+      width: 2.5px;
+      background: rgba(255, 255, 255, 0.55);
+      transform: skewX(-24deg);
+      z-index: 1;
+      pointer-events: none;
+    }
+    .sw-label-header::after {
+      content: '';
+      position: absolute;
+      right: -8px;
+      top: 0;
+      bottom: 0;
+      width: 31%;
+      background: linear-gradient(115deg, #EF4444 0%, #D62828 45%, #991B1B 100%);
+      transform: skewX(-24deg);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .sw-header-left {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 5.5px;
+      min-width: 0;
+    }
+    .sw-header-pip {
+      width: 5.5px;
+      height: 5.5px;
+      border-radius: 1px;
+      background: linear-gradient(135deg, #F87171, #D62828);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+      box-shadow: 0 0 0 1.2px rgba(255, 255, 255, 0.3);
+    }
+    .sw-title-vi {
+      font-size: 7.4pt;
+      font-weight: 900;
+      letter-spacing: 0.11em;
+      line-height: 1.1;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sw-title-en {
+      position: relative;
+      z-index: 2;
+      font-size: 6.4pt;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #FFFFFF;
+      line-height: 1.05;
+      white-space: nowrap;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    /* STYLE 2: CRIMSON SANWAY (HEADER ĐỎ THƯƠNG HIỆU + LƯỠI VÁT THAN CHÌ CAO CẤP) */
+    .sw-style-shield .sw-left-accent {
+      background: linear-gradient(180deg, #0F172A 0%, #1E293B 42%, #D62828 42%, #991B1B 100%);
+    }
+    .sw-style-shield .sw-label-header {
+      background: linear-gradient(100deg, #D62828 0%, #B91C1C 64%, #991B1B 100%);
+      border-bottom: 1.6px solid #0F172A;
+    }
+    .sw-style-shield .sw-label-header::after {
+      background: linear-gradient(115deg, #1E293B 0%, #0B1120 100%);
+    }
+    .sw-style-shield .sw-header-pip { background: #FFFFFF; }
+    .sw-style-shield .sw-title-en { color: #FFFFFF; }
+    .sw-style-shield .sw-label-footer {
+      background: linear-gradient(90deg, #991B1B 0%, #B91C1C 45%, #0F172A 100%);
+    }
+    .sw-style-shield .sw-label-footer::before {
+      background: #0F172A;
+    }
+    .sw-style-shield .sw-footer-contact { color: #FFFFFF; }
+    .sw-style-shield::after {
+      content: '';
+      position: absolute;
+      inset: 2px;
+      border: 0.65px solid rgba(185, 28, 28, 0.24);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    /* STYLE 3: CLASSIC LUXURY CERTIFICATE (CHỨNG CHỈ VIỀN KÉP SANG TRỌNG) */
+    .sw-style-certificate .sw-left-accent {
+      width: 2.5px;
+      background: #D62828;
+    }
+    .sw-style-certificate::after {
+      content: '';
+      position: absolute;
+      inset: 2.5px;
+      border: 0.75px solid rgba(214, 40, 40, 0.34);
+      border-radius: 1.5px;
+      pointer-events: none;
+      z-index: 4;
+    }
+    .sw-style-certificate .sw-label-header {
+      background: linear-gradient(90deg, #FFFFFF 0%, #F8FAFC 100%);
+      border-bottom: 1.3px solid #D62828;
+      color: #B91C1C;
+      padding: 0 8px 0 9px;
+    }
+    .sw-style-certificate .sw-label-header::before {
+      background: rgba(214, 40, 40, 0.35);
+    }
+    .sw-style-certificate .sw-label-header::after {
+      background: linear-gradient(115deg, rgba(214, 40, 40, 0.08) 0%, rgba(214, 40, 40, 0.16) 100%);
+    }
+    .sw-style-certificate .sw-header-pip { background: #D62828; box-shadow: none; }
+    .sw-style-certificate .sw-title-vi { color: #B91C1C; }
+    .sw-style-certificate .sw-title-en { color: #0F172A; }
+    .sw-style-certificate .sw-label-footer {
+      background: #F8FAFC;
+      color: #0F172A;
+      border-top: 0.9px solid #CBD5E1;
+    }
+    .sw-style-certificate .sw-label-footer::before {
+      background: #D62828;
+    }
+    .sw-style-certificate .sw-footer-contact {
+      color: #B91C1C;
+    }
+
+    /* BODY 2-COLUMN LAYOUT: TRÁI THÔNG SỐ SIÊU RÕ NÉT (+ DẤU ĐỎ CHUẨN CỠ CHÈN LÊN) | PHẢI SHOWCASE LOGO VUÔNG SANWAY NỔI */
+    .sw-label-body {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      align-items: stretch;
+      padding: 4.5px 5.5px 4.5px 8.5px;
+      gap: 6px;
+      min-height: 0;
+    }
+
+    .sw-info-col {
+      flex: 1 1 67%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+      padding-right: 2px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* PRODUCT NAME HIGHLIGHT CARD (NỔI BẬT CỰC RÕ NÉT, CHỮ TO ĐẬM CHUẨN BLACK) */
+    .sw-product-box {
+      background: linear-gradient(95deg, #EEF2F7 0%, #F8FAFC 68%, rgba(255, 255, 255, 0.85) 100%);
+      border: 0.85px solid #CBD5E1;
+      border-left: 3.6px solid #D62828;
+      border-radius: 2px 5px 5px 2px;
+      padding: 2.5px 7px;
+      margin-bottom: 2.5px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+    }
+    .sw-field-kicker {
+      font-family: 'Be Vietnam Pro', 'Plus Jakarta Sans', sans-serif;
+      font-size: 5.6pt;
+      font-weight: 800;
+      color: #334155;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      line-height: 1.05;
+      margin-bottom: 1px;
+    }
+    .sw-product-value {
+      font-family: 'Be Vietnam Pro', 'Plus Jakarta Sans', sans-serif;
+      font-size: 14.5pt;
+      font-weight: 900;
+      color: #020617;
+      letter-spacing: 0.01em;
+      line-height: 1.08;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sw-product-value.sw-prod-long { font-size: 12.2pt; }
+    .sw-product-value.sw-prod-xlong { font-size: 10.4pt; }
+
+    /* DATE SPEC ROWS (NGÀY KIỂM TRA & NGÀY KIỂM TRA TỚI TO ĐẬM CỰC NỔI BẬT DƯỚI LỚP DẤU ĐỎ) */
+    .sw-date-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      flex: 1;
+      justify-content: center;
+    }
+    .sw-date-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      padding: 2.5px 4px 2.5px 5px;
+      background: rgba(248, 250, 252, 0.78);
+      border: 0.7px solid #CBD5E1;
+      border-radius: 4px;
+    }
+    .sw-date-row.is-next {
+      background: linear-gradient(90deg, rgba(254, 242, 242, 0.96) 0%, rgba(255, 255, 255, 0.94) 100%);
+      border: 0.9px solid rgba(214, 40, 40, 0.45);
+      border-left: 2.6px solid #D62828;
+      padding: 2.5px 4px 2.5px 5px;
+    }
+    .sw-date-label-wrap {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .sw-date-label-vi {
+      font-family: 'Be Vietnam Pro', 'Plus Jakarta Sans', sans-serif;
+      font-size: 6.3pt;
+      font-weight: 800;
+      color: #0F172A;
+      line-height: 1.12;
+      white-space: nowrap;
+    }
+    .sw-date-label-en {
+      font-size: 4.3pt;
+      font-weight: 600;
+      font-style: italic;
+      color: #64748B;
+      line-height: 1.04;
+      white-space: nowrap;
+    }
+    .sw-date-val {
+      font-family: 'Be Vietnam Pro', 'Plus Jakarta Sans', sans-serif;
+      font-size: 11.4pt;
+      font-weight: 900;
+      color: #020617;
+      background: #FFFFFF;
+      border: 1.15px solid #334155;
+      border-radius: 3.5px;
+      padding: 1.5px 6px;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+    .sw-date-row.is-next .sw-date-label-vi { color: #991B1B; }
+    .sw-date-row.is-next .sw-date-val {
+      font-size: 11.8pt;
+      font-weight: 900;
+      color: #C81E1E;
+      background: #FFFFFF;
+      border: 1.3px solid #D62828;
+    }
+
+    /* RIGHT SHOWCASE ZONE: BỆ TRƯNG BÀY LOGO VUÔNG SANWAY NỔI CAO CẤP */
+    .sw-brand-col {
+      flex: 0 0 28.5%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(150deg, #FFFFFF 0%, #F8FAFC 58%, #EBF0F6 100%);
+      border: 0.75px solid #CBD5E1;
+      border-left: 1.8px solid #D62828;
+      border-radius: 5px;
+      padding: 4px;
+      position: relative;
+      z-index: 2;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    .sw-brand-col::before,
+    .sw-brand-col::after {
+      content: '';
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      pointer-events: none;
+    }
+    .sw-brand-col::before {
+      top: 2.5px;
+      right: 2.5px;
+      border-top: 1.4px solid #D62828;
+      border-right: 1.4px solid #D62828;
+    }
+    .sw-brand-col::after {
+      bottom: 2.5px;
+      left: 2.5px;
+      border-bottom: 1.4px solid #0F172A;
+      border-left: 1.4px solid #0F172A;
+    }
+    .sw-serial-chip {
+      position: absolute;
+      top: 2.5px;
+      left: 4.5px;
+      font-size: 4.2pt;
+      font-weight: 800;
+      color: #64748B;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.03em;
+    }
+    .sw-square-logo-slot {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+      padding: 1px;
+    }
+    .sw-square-logo-embossed {
+      width: 95%;
+      max-height: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      filter: drop-shadow(0 1.4px 2.4px rgba(15, 23, 42, 0.22)) contrast(1.06);
+      user-select: none;
+    }
+
+    /* CON DẤU MỘC ĐỎ ĐÓNG TRỰC TIẾP ĐÈ LÊN NỘI DUNG (KÍCH THƯỚC CHUẨN DẤU TRÒN DN, NẰM GỌN TRONG KHUNG TRẮNG) */
+    .sw-stamp-overlay {
+      position: absolute;
+      z-index: 6;
+      pointer-events: none;
+      user-select: none;
+      mix-blend-mode: multiply;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-origin: center center;
+    }
+    .sw-stamp-overlay img.sw-stamp-img-cropped {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 9% 43%;
+      border-radius: 9999px;
+      filter: contrast(1.16) saturate(1.2);
+    }
+    .sw-stamp-overlay img.sw-stamp-img-full {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: contrast(1.12) saturate(1.15);
+    }
+
+    /* LUXURY FOOTER STRIP WITH ANGLED RED ACCENT + HOTLINE & EMAIL */
+    .sw-label-footer {
+      position: relative;
+      z-index: 3;
+      height: 16.5px;
+      flex-shrink: 0;
+      background: linear-gradient(90deg, #0B1120 0%, #1E293B 76%, #261419 100%);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 7px 0 11px;
+      gap: 5px;
+      overflow: hidden;
+    }
+    .sw-label-footer::before {
+      content: '';
+      position: absolute;
+      left: -3px;
+      top: 0;
+      bottom: 0;
+      width: 9px;
+      background: #D62828;
+      transform: skewX(-22deg);
+    }
+    .sw-footer-company {
+      position: relative;
+      z-index: 1;
+      font-size: 5.2pt;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sw-footer-contact {
+      position: relative;
+      z-index: 1;
+      font-size: 4.9pt;
+      font-weight: 700;
+      color: #E2E8F0;
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .sw-footer-contact b {
+      color: #FCA5A5;
+      font-weight: 800;
+    }
+    .sw-footer-sep {
+      color: #D62828;
+      font-weight: 900;
+    }
+
+    /* MINI SIZE TUNING (KHI TEM RỘNG < 64mm HOẶC CAO < 35mm — 24–27 TEM/A4) */
+    .sw-label-card.sw-mini .sw-left-accent { width: 2.2px; }
+    .sw-label-card.sw-mini .sw-label-header { height: 12.5px; padding: 0 4px 0 5px; border-bottom-width: 1px; }
+    .sw-label-card.sw-mini .sw-header-pip { width: 3.5px; height: 3.5px; }
+    .sw-label-card.sw-mini .sw-title-vi { font-size: 4.6pt; letter-spacing: 0.05em; }
+    .sw-label-card.sw-mini .sw-title-en { font-size: 4pt; }
+    .sw-label-card.sw-mini .sw-label-body { padding: 2px 3px 2px 5px; gap: 3px; }
+    .sw-label-card.sw-mini .sw-product-box { padding: 1px 3.5px; margin-bottom: 1.5px; border-left-width: 2.2px; }
+    .sw-label-card.sw-mini .sw-field-kicker { display: block; font-size: 4pt; letter-spacing: 0.03em; margin-bottom: 0; line-height: 1; }
+    .sw-label-card.sw-mini .sw-product-value { font-size: 8.6pt; line-height: 1.05; }
+    .sw-label-card.sw-mini .sw-product-value.sw-prod-long { font-size: 7.4pt; }
+    .sw-label-card.sw-mini .sw-product-value.sw-prod-xlong { font-size: 6.4pt; }
+    .sw-label-card.sw-mini .sw-date-rows { gap: 1.5px; }
+    .sw-label-card.sw-mini .sw-date-row { padding: 1px 2.5px; gap: 2.5px; }
+    .sw-label-card.sw-mini .sw-date-label-vi { font-size: 4pt; }
+    .sw-label-card.sw-mini .sw-date-label-en { display: none; }
+    .sw-label-card.sw-mini .sw-date-val { font-size: 7.2pt; padding: 0.5px 3px; border-width: 0.85px; }
+    .sw-label-card.sw-mini .sw-date-row.is-next .sw-date-val { font-size: 7.5pt; border-width: 0.95px; }
+    .sw-label-card.sw-mini .sw-brand-col { flex: 0 0 25.5%; padding: 2px; border-radius: 3px; }
+    .sw-label-card.sw-mini .sw-label-footer { height: 10.5px; padding: 0 4px 0 7px; }
+    .sw-label-card.sw-mini .sw-footer-company { font-size: 3.6pt; }
+    .sw-label-card.sw-mini .sw-footer-contact { display: none; }
+
+    /* COMPACT SIZE TUNING (KHI TEM RỘNG < 78mm HOẶC CAO < 41mm — 14–18 TEM/A4) */
+    .sw-label-card.sw-compact .sw-label-header { height: 17px; padding: 0 6px 0 7px; }
+    .sw-label-card.sw-compact .sw-title-vi { font-size: 6.2pt; }
+    .sw-label-card.sw-compact .sw-title-en { font-size: 5.4pt; }
+    .sw-label-card.sw-compact .sw-label-body { padding: 3px 4px 3px 6.5px; gap: 4px; }
+    .sw-label-card.sw-compact .sw-product-box { padding: 2px 5px; margin-bottom: 2px; }
+    .sw-label-card.sw-compact .sw-field-kicker { font-size: 4.8pt; }
+    .sw-label-card.sw-compact .sw-product-value { font-size: 11.4pt; }
+    .sw-label-card.sw-compact .sw-product-value.sw-prod-long { font-size: 9.8pt; }
+    .sw-label-card.sw-compact .sw-product-value.sw-prod-xlong { font-size: 8.4pt; }
+    .sw-label-card.sw-compact .sw-date-row { padding: 1.5px 3px 1.5px 4px; gap: 3px; }
+    .sw-label-card.sw-compact .sw-date-label-vi { font-size: 5.1pt; }
+    .sw-label-card.sw-compact .sw-date-label-en { font-size: 3.5pt; }
+    .sw-label-card.sw-compact .sw-date-val { font-size: 9pt; padding: 1px 4px; border-width: 1px; }
+    .sw-label-card.sw-compact .sw-date-row.is-next .sw-date-val { font-size: 9.4pt; border-width: 1.15px; }
+    .sw-label-card.sw-compact .sw-brand-col { flex: 0 0 27%; }
+    .sw-label-card.sw-compact .sw-label-footer { height: 13.5px; padding: 0 5px 0 9px; }
+    .sw-label-card.sw-compact .sw-footer-company { font-size: 4.2pt; }
+    .sw-label-card.sw-compact .sw-footer-contact { font-size: 4pt; gap: 2.5px; }
+
+    /* LARGER SIZE TUNING (KHI TEM RỘNG >= 92mm HOẶC CAO >= 50mm — 8–10 TEM/A4) */
+    .sw-label-card.sw-large .sw-label-header { height: 24px; padding: 0 10px 0 11px; }
+    .sw-label-card.sw-large .sw-title-vi { font-size: 8.6pt; }
+    .sw-label-card.sw-large .sw-title-en { font-size: 7.2pt; }
+    .sw-label-card.sw-large .sw-label-body { padding: 5.5px 7px 5.5px 10px; gap: 7px; }
+    .sw-label-card.sw-large .sw-product-box { padding: 3.5px 8px; margin-bottom: 3.5px; }
+    .sw-label-card.sw-large .sw-field-kicker { font-size: 6.4pt; }
+    .sw-label-card.sw-large .sw-product-value { font-size: 16.5pt; }
+    .sw-label-card.sw-large .sw-product-value.sw-prod-long { font-size: 14pt; }
+    .sw-label-card.sw-large .sw-product-value.sw-prod-xlong { font-size: 12pt; }
+    .sw-label-card.sw-large .sw-date-rows { gap: 4px; }
+    .sw-label-card.sw-large .sw-date-row { padding: 3.5px 6px; }
+    .sw-label-card.sw-large .sw-date-label-vi { font-size: 7.3pt; }
+    .sw-label-card.sw-large .sw-date-label-en { font-size: 5pt; }
+    .sw-label-card.sw-large .sw-date-val { font-size: 12.8pt; padding: 2px 8px; border-width: 1.3px; }
+    .sw-label-card.sw-large .sw-date-row.is-next .sw-date-val { font-size: 13.4pt; border-width: 1.45px; }
+    .sw-label-card.sw-large .sw-label-footer { height: 19px; padding: 0 9px 0 13px; }
+    .sw-label-card.sw-large .sw-footer-company { font-size: 6pt; }
+    .sw-label-card.sw-large .sw-footer-contact { font-size: 5.6pt; }
+
+    /* EXTRA-LARGE MACHINE/CABINET PLATE (KHI TEM RỘNG >= 115mm HOẶC CAO >= 62mm — 4–6 TEM/A4) */
+    .sw-label-card.sw-xlarge .sw-left-accent { width: 4.5px; }
+    .sw-label-card.sw-xlarge .sw-label-header { height: 29px; padding: 0 12px 0 14px; }
+    .sw-label-card.sw-xlarge .sw-title-vi { font-size: 10.5pt; letter-spacing: 0.12em; }
+    .sw-label-card.sw-xlarge .sw-title-en { font-size: 8.5pt; }
+    .sw-label-card.sw-xlarge .sw-label-body { padding: 7.5px 10px 7.5px 14px; gap: 10px; }
+    .sw-label-card.sw-xlarge .sw-product-box { padding: 5px 10px; margin-bottom: 5.5px; border-left-width: 4.5px; }
+    .sw-label-card.sw-xlarge .sw-field-kicker { font-size: 7.5pt; }
+    .sw-label-card.sw-xlarge .sw-product-value { font-size: 20.5pt; }
+    .sw-label-card.sw-xlarge .sw-product-value.sw-prod-long { font-size: 17.5pt; }
+    .sw-label-card.sw-xlarge .sw-product-value.sw-prod-xlong { font-size: 14.5pt; }
+    .sw-label-card.sw-xlarge .sw-date-rows { gap: 6px; }
+    .sw-label-card.sw-xlarge .sw-date-row { padding: 5px 8px; }
+    .sw-label-card.sw-xlarge .sw-date-label-vi { font-size: 8.6pt; }
+    .sw-label-card.sw-xlarge .sw-date-label-en { font-size: 6pt; }
+    .sw-label-card.sw-xlarge .sw-date-val { font-size: 15.2pt; padding: 3px 11px; border-width: 1.5px; }
+    .sw-label-card.sw-xlarge .sw-date-row.is-next .sw-date-val { font-size: 16pt; border-width: 1.7px; }
+    .sw-label-card.sw-xlarge .sw-label-footer { height: 22px; padding: 0 11px 0 15px; }
+    .sw-label-card.sw-xlarge .sw-footer-company { font-size: 7.2pt; }
+    .sw-label-card.sw-xlarge .sw-footer-contact { font-size: 6.8pt; }
+
+    @media print {
+      .label-a4-scale-wrapper {
+        width: 210mm !important;
+        height: 297mm !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        display: block !important;
+      }
+      .label-a4-page {
+        transform: none !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        max-height: 297mm !important;
+        margin: 0 auto !important;
+        padding: 6.5mm 7mm !important;
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        overflow: hidden !important;
+      }
+      .label-a4-scale-wrapper:last-child .label-a4-page {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
     }
   </style>
 </head>
@@ -648,6 +1315,16 @@
           <span id="sidebarQuotesCount" class="sidebar-text sidebar-badge text-[10px] px-2 py-0.5 rounded-full bg-slate-100 text-[#1E293B] border border-slate-200 font-extrabold tabular-nums">0</span>
         </button>
 
+        <button id="tabBtnLabels" onclick="switchTab('labels')" class="wb-nav-item" title="Tem Nhãn Sản Phẩm">
+          <span class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-red-50 text-[#D62828] border border-red-100 flex items-center justify-center text-xs shrink-0">
+              <i class="fa-solid fa-tags"></i>
+            </span>
+            <span class="sidebar-text">Tem Nhãn Sản Phẩm</span>
+          </span>
+          <span class="sidebar-text sidebar-badge text-[9.5px] px-1.5 py-0.5 rounded-md bg-red-50 text-[#D62828] border border-red-100 font-bold">A4 Decal</span>
+        </button>
+
         <!-- Khu vực Dành riêng cho Admin (Tách riêng: Sản phẩm, Thông tin công ty, Nhân sự, Config Website) -->
         <div id="sidebarAdminSection" class="pt-3 mt-3 border-t border-slate-100 space-y-1 hidden">
           <div class="px-3 pb-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400 sidebar-group-title">Quản trị hệ thống (Admin)</div>
@@ -768,6 +1445,10 @@
                   <button type="button" onclick="switchTab('quotes')" class="px-4 py-2.5 rounded-xl bg-black/20 hover:bg-black/30 text-white border border-white/20 text-xs font-bold transition flex items-center gap-1.5">
                     <i class="fa-solid fa-folder-open"></i>
                     <span>Danh Sách Báo Giá</span>
+                  </button>
+                  <button type="button" onclick="switchTab('labels')" class="px-4 py-2.5 rounded-xl bg-black/20 hover:bg-black/30 text-white border border-white/20 text-xs font-bold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-tags"></i>
+                    <span>In Tem Nhãn SP</span>
                   </button>
                 </div>
               </div>
@@ -1758,6 +2439,408 @@
           </div>
         </div>
 
+        <!-- ==================== MÀN HÌNH 7: BỘ THIẾT KẾ & IN TEM NHÃN SẢN PHẨM SANWAY (CHUẨN A4 DECAL) ==================== -->
+        <div id="sectionLabels" class="hidden space-y-4">
+          <!-- Thanh tiêu đề & Hành động nhanh (Ẩn khi in) -->
+          <div class="no-print erp-card p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
+            <div class="flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#D62828] to-[#991B1B] text-white shadow-md shadow-red-600/20 flex items-center justify-center text-base shrink-0">
+                <i class="fa-solid fa-tags"></i>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h2 class="text-sm sm:text-base font-black text-[#0F172A] tracking-tight">Bộ Thiết Kế & In Tem Nhãn Sản Phẩm SANWAY</h2>
+                  <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-red-50 text-[#D62828] border border-red-200">Logo Nổi • Logo Chìm • Con Dấu</span>
+                </div>
+                <p class="text-xs text-slate-500 mt-0.5">Tùy chỉnh tên phương tiện, ngày kiểm tra, phong cách nhận diện SANWAY và in trực tiếp ra giấy Decal A4 sắc nét</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="resetLabelConfigToDefault()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 text-xs font-bold transition flex items-center gap-1.5">
+                <i class="fa-solid fa-rotate-left"></i>
+                <span>Mặc định</span>
+              </button>
+              <button type="button" onclick="handlePrintLabels()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#D62828] to-[#B91C1C] hover:from-[#B91C1C] hover:to-[#991B1B] active:scale-[0.99] text-white text-xs font-extrabold shadow-lg shadow-red-600/25 transition flex items-center gap-2">
+                <i class="fa-solid fa-print"></i>
+                <span>In / Xuất PDF Bộ Tem A4</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Không gian làm việc chia đôi (Trái: Tùy chỉnh thông số | Phải: Xem phóng to 1 tem + Bản in A4 Live) -->
+          <div id="labelWorkspaceGrid" class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+
+            <!-- CỘT TRÁI (5/12): BẢNG ĐIỀU KHIỂN TÙY CHỈNH TEM -->
+            <div class="no-print xl:col-span-5 space-y-4">
+
+              <!-- Card 1: Thông tin Sản Phẩm & Ngày Tháng -->
+              <div class="erp-card p-4 sm:p-5 space-y-3.5">
+                <div class="pb-2.5 border-b border-slate-100 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-lg bg-red-50 text-[#D62828] flex items-center justify-center text-xs">
+                      <i class="fa-solid fa-fire-extinguisher"></i>
+                    </span>
+                    <h3 class="text-xs sm:text-sm font-extrabold text-[#0F172A] uppercase tracking-wide">1. Thông Tin Sản Phẩm & Ngày Tháng</h3>
+                  </div>
+                  <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-600 cursor-pointer select-none">
+                    <input type="checkbox" id="labelMixedMode" onchange="toggleLabelMixedMode()" class="w-3.5 h-3.5 rounded accent-[#D62828]">
+                    <span>Nhiều loại SP</span>
+                  </label>
+                </div>
+
+                <!-- Chế độ 1 loại sản phẩm (Đồng bộ cả tờ) -->
+                <div id="labelSingleProductBox" class="space-y-2.5">
+                  <div>
+                    <label class="erp-label">
+                      <i class="fa-solid fa-box text-[#D62828]"></i>
+                      <span>Tên sản phẩm / phương tiện <span class="text-[#D62828]">*</span></span>
+                    </label>
+                    <input type="text" id="labelProductName" list="labelCatalogDatalist" value="BÌNH MT5" oninput="updateLabelFromInputs()" placeholder="VD: BÌNH MT5, BÌNH BỘT ABC MFZL4..." class="erp-input font-extrabold uppercase tracking-wide">
+                    <datalist id="labelCatalogDatalist"></datalist>
+                  </div>
+
+                  <!-- Chip chọn nhanh các bình PCCC hay in nhất -->
+                  <div class="flex flex-wrap gap-1.5">
+                    <button type="button" onclick="quickSetLabelProduct('BÌNH MT5')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-red-50 hover:text-[#D62828] text-[10.5px] font-bold text-slate-700 transition">BÌNH MT5</button>
+                    <button type="button" onclick="quickSetLabelProduct('BÌNH MT3')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-red-50 hover:text-[#D62828] text-[10.5px] font-bold text-slate-700 transition">BÌNH MT3</button>
+                    <button type="button" onclick="quickSetLabelProduct('BÌNH MFZL4')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-red-50 hover:text-[#D62828] text-[10.5px] font-bold text-slate-700 transition">BÌNH MFZL4</button>
+                    <button type="button" onclick="quickSetLabelProduct('BÌNH MFZL8')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-red-50 hover:text-[#D62828] text-[10.5px] font-bold text-slate-700 transition">BÌNH MFZL8</button>
+                    <button type="button" onclick="quickSetLabelProduct('BÌNH CẦU TỰ ĐỘNG')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-red-50 hover:text-[#D62828] text-[10.5px] font-bold text-slate-700 transition">BÌNH CẦU</button>
+                    <button type="button" onclick="quickSetLabelProduct('TỦ CHỮA CHÁY')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-red-50 hover:text-[#D62828] text-[10.5px] font-bold text-slate-700 transition">TỦ PCCC</button>
+                  </div>
+                </div>
+
+                <!-- Chế độ hỗn hợp nhiều sản phẩm trên cùng tờ A4 -->
+                <div id="labelMixedProductBox" class="hidden space-y-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-extrabold text-[#0F172A]">Danh sách chia tem theo số lượng</span>
+                    <button type="button" onclick="addMixedLabelRow()" class="px-2.5 py-1 rounded-lg bg-[#D62828] hover:bg-[#B91C1C] text-white text-[10.5px] font-bold transition flex items-center gap-1">
+                      <i class="fa-solid fa-plus"></i> Thêm dòng
+                    </button>
+                  </div>
+                  <div id="labelMixedRowsContainer" class="space-y-1.5"></div>
+                  <p class="text-[10.5px] text-slate-500">Tổng số tem sẽ tự xếp đều vào các tờ A4 theo bố cục lưới bạn chọn.</p>
+                </div>
+
+                <!-- Ngày kiểm tra & Ngày kiểm tra tới -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                  <div>
+                    <label class="erp-label">
+                      <i class="fa-solid fa-calendar-check text-[#D62828]"></i>
+                      <span>Ngày kiểm tra / SX</span>
+                    </label>
+                    <input type="date" id="labelInspectDate" oninput="onInspectDateChanged()" class="erp-input font-bold tabular-nums">
+                  </div>
+                  <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                      <label class="text-xs font-bold text-[#334155] flex items-center gap-1.5">
+                        <i class="fa-solid fa-calendar-plus text-[#D62828]"></i>
+                        <span>Ngày kiểm tra tới</span>
+                      </label>
+                      <label class="inline-flex items-center gap-1 text-[10.5px] font-bold text-slate-500 cursor-pointer">
+                        <input type="checkbox" id="labelShowNextDate" checked onchange="updateLabelFromInputs()" class="w-3.5 h-3.5 accent-[#D62828]">
+                        <span>Hiện</span>
+                      </label>
+                    </div>
+                    <input type="date" id="labelNextDate" oninput="updateLabelFromInputs()" class="erp-input font-bold text-[#D62828] tabular-nums">
+                  </div>
+                </div>
+
+                <!-- Nút tính nhanh chu kỳ kiểm tra -->
+                <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-red-50/60 border border-red-100">
+                  <span class="text-[11px] font-bold text-[#991B1B]"><i class="fa-solid fa-clock-rotate-left mr-1"></i>Chu kỳ kiểm tra tới:</span>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" id="btnLabelCycle_3" onclick="applyLabelCycleMonths(3)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-[#D62828] hover:text-white text-[10.5px] font-extrabold text-slate-700 border border-red-200/80 transition">+3 Tháng</button>
+                    <button type="button" id="btnLabelCycle_6" onclick="applyLabelCycleMonths(6)" class="px-2.5 py-1 rounded-lg bg-[#D62828] text-white text-[10.5px] font-extrabold shadow-xs transition">+6 Tháng</button>
+                    <button type="button" id="btnLabelCycle_12" onclick="applyLabelCycleMonths(12)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-[#D62828] hover:text-white text-[10.5px] font-extrabold text-slate-700 border border-red-200/80 transition">+12 Tháng</button>
+                  </div>
+                </div>
+
+                <!-- Tiêu đề tem & Website góc phải -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                  <div>
+                    <label class="erp-label text-[11px]">Tiêu đề tem (Góc trái)</label>
+                    <input type="text" id="labelTitleVi" value="TEM KIỂM TRA" oninput="updateLabelFromInputs()" class="erp-input text-xs font-extrabold uppercase">
+                  </div>
+                  <div>
+                    <label class="erp-label text-[11px]">Website (Góc phải)</label>
+                    <input type="text" id="labelTitleEn" value="sanway.vn" oninput="updateLabelFromInputs()" class="erp-input text-xs font-bold">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card 2: Phong cách Visual SANWAY, Logo Nổi & Logo Chìm -->
+              <div class="erp-card p-4 sm:p-5 space-y-3.5">
+                <div class="pb-2.5 border-b border-slate-100 flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-lg bg-slate-100 text-[#0F172A] flex items-center justify-center text-xs">
+                    <i class="fa-solid fa-palette"></i>
+                  </span>
+                  <h3 class="text-xs sm:text-sm font-extrabold text-[#0F172A] uppercase tracking-wide">2. Visual SANWAY • Logo Nổi & Logo Chìm</h3>
+                </div>
+
+                <!-- Chọn 3 Mẫu Visual Cao Cấp -->
+                <div>
+                  <label class="erp-label">Phong cách thiết kế tem cao cấp</label>
+                  <div class="grid grid-cols-3 gap-2">
+                    <button type="button" id="btnLabelStyle_executive" onclick="setLabelVisualStyle('executive')" class="label-style-btn p-2.5 rounded-xl border-2 border-[#D62828] bg-red-50/40 text-left transition">
+                      <div class="h-2.5 rounded-sm bg-gradient-to-r from-[#D62828] via-[#1E293B] to-[#0F172A] mb-1.5"></div>
+                      <div class="text-[11px] font-extrabold text-[#0F172A]">Executive</div>
+                      <div class="text-[9.5px] text-slate-500">Vát chéo Đỏ–Đen</div>
+                    </button>
+                    <button type="button" id="btnLabelStyle_shield" onclick="setLabelVisualStyle('shield')" class="label-style-btn p-2.5 rounded-xl border border-slate-200 bg-white hover:border-slate-400 text-left transition">
+                      <div class="h-2.5 rounded-sm bg-gradient-to-r from-[#D62828] via-[#B91C1C] to-[#7F1D1D] mb-1.5"></div>
+                      <div class="text-[11px] font-extrabold text-[#0F172A]">Crimson</div>
+                      <div class="text-[9.5px] text-slate-500">Header Đỏ SANWAY</div>
+                    </button>
+                    <button type="button" id="btnLabelStyle_certificate" onclick="setLabelVisualStyle('certificate')" class="label-style-btn p-2.5 rounded-xl border border-slate-200 bg-white hover:border-slate-400 text-left transition">
+                      <div class="h-2.5 rounded-sm border-2 border-[#D62828] bg-white mb-1.5"></div>
+                      <div class="text-[11px] font-extrabold text-[#0F172A]">Certificate</div>
+                      <div class="text-[9.5px] text-slate-500">Viền kép thanh lịch</div>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Bật/Tắt Logo Vuông Nổi & Logo Chìm + Độ đậm Watermark -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 cursor-pointer">
+                    <span class="text-xs font-bold text-[#0F172A] flex items-center gap-1.5">
+                      <i class="fa-solid fa-star text-[#D62828]"></i> Logo vuông nổi (Phải)
+                    </span>
+                    <input type="checkbox" id="labelShowEmbossedLogo" checked onchange="updateLabelFromInputs()" class="w-4 h-4 accent-[#D62828]">
+                  </label>
+                  <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 cursor-pointer">
+                    <span class="text-xs font-bold text-[#0F172A] flex items-center gap-1.5">
+                      <i class="fa-solid fa-layer-group text-slate-500"></i> Logo chìm (Nền)
+                    </span>
+                    <input type="checkbox" id="labelShowWatermark" checked onchange="updateLabelFromInputs()" class="w-4 h-4 accent-[#D62828]">
+                  </label>
+                </div>
+
+                <div class="px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                  <div class="flex items-center justify-between text-[11px] font-bold text-slate-600 mb-1">
+                    <span>Độ đậm Logo chìm (Watermark chống giả)</span>
+                    <span id="labelWatermarkValText" class="text-[#D62828] font-extrabold tabular-nums">10%</span>
+                  </div>
+                  <input type="range" id="labelWatermarkOpacity" min="3" max="20" step="1" value="10" oninput="updateLabelFromInputs()" class="w-full accent-[#D62828] cursor-pointer">
+                </div>
+              </div>
+
+              <!-- Card 3: Con Dấu Mộc Đỏ Đè Nội Dung & Thông Tin Pháp Nhân -->
+              <div class="erp-card p-4 sm:p-5 space-y-3.5">
+                <div class="pb-2.5 border-b border-slate-100 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-lg bg-red-50 text-[#D62828] flex items-center justify-center text-xs">
+                      <i class="fa-solid fa-stamp"></i>
+                    </span>
+                    <h3 class="text-xs sm:text-sm font-extrabold text-[#0F172A] uppercase tracking-wide">3. Con Dấu Đỏ Đè Nội Dung & Pháp Nhân</h3>
+                  </div>
+                  <button type="button" onclick="randomizeLabelStamps()" title="Đóng dấu lại với vị trí & góc xoay ngẫu nhiên mới" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-[#D62828] text-[#D62828] hover:text-white border border-red-200 text-[10.5px] font-extrabold transition flex items-center gap-1 shrink-0">
+                    <i class="fa-solid fa-shuffle"></i>
+                    <span>Xáo trộn dấu</span>
+                  </button>
+                </div>
+
+                <div>
+                  <label class="erp-label">Nguồn hiển thị Con Dấu (đóng chèn trực tiếp lên nội dung tem)</label>
+                  <select id="labelStampSource" onchange="updateLabelFromInputs()" class="erp-input text-xs font-bold cursor-pointer">
+                    <option value="vector_sanway">Mộc đỏ tròn SANWAY (Chuẩn Vector siêu nét — Khuyên dùng)</option>
+                    <option value="company_crop">Ảnh con dấu Công ty trong hệ thống (Tự cắt tròn)</option>
+                    <option value="company_full">Ảnh con dấu Công ty trong hệ thống (Giữ nguyên toàn ảnh)</option>
+                    <option value="custom_upload">Tải ảnh con dấu riêng cho Tem...</option>
+                    <option value="none">Ẩn con dấu (để tự đóng dấu tay sau khi in)</option>
+                  </select>
+                </div>
+
+                <!-- Tùy chỉnh chữ trong Con Dấu Vector SANWAY -->
+                <div id="labelVectorStampFields" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-3 rounded-xl bg-red-50/50 border border-red-100">
+                  <div>
+                    <label class="erp-label text-[11px]">Chữ tâm con dấu</label>
+                    <input type="text" id="labelStampCenterText" value="ĐÃ KIỂM TRA" oninput="updateLabelFromInputs()" class="erp-input text-xs font-extrabold uppercase text-[#B91C1C]">
+                  </div>
+                  <div>
+                    <label class="erp-label text-[11px]">Dòng vòng dưới (Địa phương / MST)</label>
+                    <input type="text" id="labelStampBottomText" value="TP. HẢI PHÒNG • PCCC" oninput="updateLabelFromInputs()" class="erp-input text-xs font-bold uppercase">
+                  </div>
+                </div>
+
+                <!-- Upload ảnh con dấu riêng -->
+                <div id="labelCustomStampUploadBox" class="hidden p-3 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-center space-y-2">
+                  <p class="text-[11px] text-slate-600 font-semibold">Tải ảnh con dấu mộc đỏ (PNG nền trong suốt hoặc JPG nền trắng)</p>
+                  <label class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#D62828] hover:bg-[#B91C1C] text-white text-xs font-bold cursor-pointer transition">
+                    <i class="fa-solid fa-upload"></i>
+                    <span>Chọn file ảnh con dấu</span>
+                    <input type="file" accept="image/*" onchange="handleCustomLabelStampUpload(event)" class="hidden">
+                  </label>
+                </div>
+
+                <!-- Chế độ đóng dấu tự nhiên khác nhau giữa các tem (cao/thấp, xoay trái/phải, đồng nhất kích thước) -->
+                <div id="labelStampControlsBox" class="space-y-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                  <label class="flex items-center justify-between gap-2 cursor-pointer">
+                    <span class="text-[11px] font-extrabold text-[#0F172A] flex items-center gap-1.5">
+                      <i class="fa-solid fa-hand-sparkles text-[#D62828]"></i>
+                      <span>Đóng dấu tự nhiên (Cao/Thấp & Xoay Trái/Phải khác nhau từng tem)</span>
+                    </span>
+                    <input type="checkbox" id="labelStampRandomize" checked onchange="updateLabelFromInputs()" class="w-4 h-4 accent-[#D62828] shrink-0">
+                  </label>
+
+                  <div class="grid grid-cols-3 gap-2.5 pt-1">
+                    <div>
+                      <div class="flex justify-between text-[10px] font-bold text-slate-600 mb-1">
+                        <span>Đường kính</span>
+                        <span id="labelStampSizeVal" class="text-[#D62828] tabular-nums">31mm</span>
+                      </div>
+                      <input type="range" id="labelStampSize" min="14" max="42" step="1" value="31" oninput="updateLabelFromInputs()" class="w-full accent-[#D62828]">
+                    </div>
+                    <div>
+                      <div class="flex justify-between text-[10px] font-bold text-slate-600 mb-1">
+                        <span>Độ đậm mực</span>
+                        <span id="labelStampOpacityVal" class="text-[#D62828] tabular-nums">74%</span>
+                      </div>
+                      <input type="range" id="labelStampOpacity" min="45" max="100" step="5" value="74" oninput="updateLabelFromInputs()" class="w-full accent-[#D62828]">
+                    </div>
+                    <div>
+                      <div class="flex justify-between text-[10px] font-bold text-slate-600 mb-1">
+                        <span>Độ lệch xoay</span>
+                        <span id="labelStampRotateVal" class="text-[#D62828] tabular-nums">±14°</span>
+                      </div>
+                      <input type="range" id="labelStampRotate" min="4" max="24" step="1" value="14" oninput="updateLabelFromInputs()" class="w-full accent-[#D62828]">
+                    </div>
+                  </div>
+                  <p class="text-[10px] text-slate-500">Chuẩn đường kính con dấu tròn doanh nghiệp VN (<b>30–36 mm</b>), luôn <b>bằng nhau 100%</b> trên mọi tem và tự khóa trong khung trắng để <b>không bao giờ tràn lên viền đen</b>.</p>
+                </div>
+
+                <!-- Tên công ty, Hotline & Email chân tem -->
+                <div class="space-y-2.5">
+                  <div>
+                    <label class="erp-label text-[11px]">Tên đơn vị chân tem</label>
+                    <input type="text" id="labelCompanyName" value="CÔNG TY CỔ PHẦN SANWAY" oninput="updateLabelFromInputs()" class="erp-input text-xs font-extrabold uppercase">
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div>
+                      <label class="erp-label text-[11px]">SĐT / Hotline chân tem</label>
+                      <input type="text" id="labelCompanyHotline" value="0936.888.666" oninput="updateLabelFromInputs()" class="erp-input text-xs font-bold tabular-nums">
+                    </div>
+                    <div>
+                      <label class="erp-label text-[11px]">Email chân tem</label>
+                      <input type="email" id="labelCompanyEmail" value="sanway.pccc@gmail.com" oninput="updateLabelFromInputs()" class="erp-input text-xs font-bold">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-4 pt-0.5">
+                  <label class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 cursor-pointer">
+                    <input type="checkbox" id="labelShowHotline" checked onchange="updateLabelFromInputs()" class="w-3.5 h-3.5 accent-[#D62828]">
+                    <span>Hiện SĐT & Email</span>
+                  </label>
+                  <label class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 cursor-pointer">
+                    <input type="checkbox" id="labelShowSerial" onchange="updateLabelFromInputs()" class="w-3.5 h-3.5 accent-[#D62828]">
+                    <span>Đánh số Seri (SW-001...)</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Card 4: Kích Thước Tem Chuẩn Dấu Doanh Nghiệp (mm) & Khổ In A4 -->
+              <div class="erp-card p-4 sm:p-5 space-y-3">
+                <div class="pb-2 border-b border-slate-100 flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-lg bg-slate-100 text-[#0F172A] flex items-center justify-center text-xs">
+                    <i class="fa-solid fa-ruler-combined"></i>
+                  </span>
+                  <h3 class="text-xs sm:text-sm font-extrabold text-[#0F172A] uppercase tracking-wide">4. Kích Thước Tem (mm) & Khổ In A4</h3>
+                </div>
+
+                <div>
+                  <label class="erp-label text-[11px]">Chọn cỡ tem chuẩn (từ tem Mini phụ kiện → Bình PCCC → Tủ & Máy bơm)</label>
+                  <select id="labelSizePreset" onchange="onLabelSizePresetChanged()" class="erp-input text-xs font-bold cursor-pointer">
+                    <option value="50x28">50 × 28 mm — Siêu nhỏ Mini / Đầu báo, van (27 tem / A4 • 3×9)</option>
+                    <option value="62x32">62 × 32 mm — Nhỏ gọn 3 cột / Nút nhấn, còi (24 tem / A4 • 3×8)</option>
+                    <option value="63x42">63 × 42 mm — Nhỏ vừa 3 cột / Dấu 28mm (18 tem / A4 • 3×6)</option>
+                    <option value="75x38">75 × 38 mm — Gọn 2 cột / Bình MT3, MFZL4 (14 tem / A4 • 2×7)</option>
+                    <option value="85x45" selected>85 × 45 mm — Chuẩn bình PCCC & Dấu DN 31mm (12 tem / A4 • 2×6)</option>
+                    <option value="95x52">95 × 52 mm — Cỡ lớn / Dấu 36mm thoáng (10 tem / A4 • 2×5)</option>
+                    <option value="95x66">95 × 66 mm — Cỡ đại / Tủ chữa cháy, tủ trung tâm (8 tem / A4 • 2×4)</option>
+                    <option value="140x65">140 × 65 mm — Tem bảng lớn / Máy bơm, tủ điện (4 tem / A4 • 1×4)</option>
+                    <option value="custom">Tùy chỉnh tự do Rộng × Cao (mm)...</option>
+                  </select>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  <div>
+                    <label class="erp-label text-[10.5px]">Rộng (mm)</label>
+                    <input type="number" id="labelWidthMm" min="45" max="190" value="85" oninput="onCustomLabelDimInput()" class="erp-input text-xs font-extrabold text-center tabular-nums">
+                  </div>
+                  <div>
+                    <label class="erp-label text-[10.5px]">Cao (mm)</label>
+                    <input type="number" id="labelHeightMm" min="24" max="130" value="45" oninput="onCustomLabelDimInput()" class="erp-input text-xs font-extrabold text-center tabular-nums">
+                  </div>
+                  <div>
+                    <label class="erp-label text-[10.5px]">Số tờ A4</label>
+                    <input type="number" id="labelSheetCount" min="1" max="10" value="1" oninput="updateLabelFromInputs()" class="erp-input text-xs font-extrabold text-center tabular-nums">
+                  </div>
+                  <div>
+                    <label class="erp-label text-[10.5px]">Viền cắt</label>
+                    <select id="labelCutStyle" onchange="updateLabelFromInputs()" class="erp-input text-xs font-bold cursor-pointer px-2">
+                      <option value="solid" selected>Nét liền</option>
+                      <option value="dashed">Nét đứt</option>
+                      <option value="none">Mờ (Bế)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CỘT PHẢI (7/12): BẢN XEM PHÓNG TO 2 TEM CẠNH NHAU + BẢN XEM TRƯỚC KHỔ A4 LIVE -->
+            <div id="labelPreviewPanel" class="xl:col-span-7 space-y-4">
+
+              <!-- Khung Soi Phóng To 2 Con Tem Cạnh Nhau (Ẩn khi in) -->
+              <div class="no-print erp-card p-4 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#D62828] animate-pulse"></span>
+                    <span class="text-xs font-extrabold text-[#0F172A] uppercase tracking-wide">Soi Cận Cảnh Tem #1 & Tem #2 (Dấu Đỏ Thực Tế & Logo Vuông)</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span id="labelDimensionChip" class="text-[10.5px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 tabular-nums">75 × 36 mm • 14 tem/A4 (2×7)</span>
+                    <button type="button" onclick="randomizeLabelStamps()" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-[#D62828] text-[#D62828] hover:text-white border border-red-200 text-[10.5px] font-extrabold transition flex items-center gap-1">
+                      <i class="fa-solid fa-shuffle"></i>
+                      <span>Đóng dấu lại</span>
+                    </button>
+                  </div>
+                </div>
+                <div id="labelZoomStage" class="label-zoom-stage">
+                  <div id="labelSingleZoomContainer" class="label-zoom-pair"></div>
+                </div>
+              </div>
+
+              <!-- Khung Xem Trước Khổ Giấy A4 (Đây là phần được In / Xuất PDF trực tiếp) -->
+              <div class="erp-card overflow-hidden">
+                <div class="no-print px-4 py-3 bg-[#0F172A] text-white flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-file-pdf text-[#EF4444]"></i>
+                    <span class="text-xs font-extrabold tracking-wide">Bản In Khổ Giấy A4 (210 × 297 mm)</span>
+                    <span id="labelSheetSummaryBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/15 text-white tabular-nums">14 tem • 1 trang A4</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button type="button" onclick="toggleLabelA4Zoom()" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold text-white transition flex items-center gap-1.5">
+                      <i class="fa-solid fa-magnifying-glass"></i>
+                      <span id="labelZoomModeText">Vừa khung</span>
+                    </button>
+                    <button type="button" onclick="handlePrintLabels()" class="px-3.5 py-1.5 rounded-lg bg-[#D62828] hover:bg-[#B91C1C] text-[11px] font-extrabold text-white transition flex items-center gap-1.5 shadow-sm">
+                      <i class="fa-solid fa-print"></i>
+                      <span>In Ngay</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div id="labelLiveViewport" class="bg-[#CBD5E1]/70 p-3 sm:p-5 overflow-x-auto custom-scroll">
+                  <div id="labelPagesContainer"></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
       </div>
     </main>
   </div>
@@ -1798,6 +2881,10 @@
       <button type="button" id="mobTabQuotes" onclick="switchTab('quotes')" class="py-1.5 px-1 rounded-xl text-[10px] font-semibold text-slate-500 flex flex-col items-center justify-center gap-0.5 transition">
         <i class="fa-solid fa-folder-open text-xs"></i>
         <span>Báo Giá</span>
+      </button>
+      <button type="button" id="mobTabLabels" onclick="switchTab('labels')" class="py-1.5 px-1 rounded-xl text-[10px] font-semibold text-slate-500 flex flex-col items-center justify-center gap-0.5 transition">
+        <i class="fa-solid fa-tags text-xs"></i>
+        <span>Tem Nhãn</span>
       </button>
       <button type="button" id="mobTabProducts" onclick="switchTab('products')" class="hidden py-1.5 px-1 rounded-xl text-[10px] font-semibold text-slate-500 flex-col items-center justify-center gap-0.5 transition">
         <i class="fa-solid fa-boxes-stacked text-xs"></i>
@@ -1995,6 +3082,9 @@
       if (logoSquare) {
         if (document.getElementById('siteFavicon')) document.getElementById('siteFavicon').href = logoSquare;
         if (document.getElementById('siteAppleTouchIcon')) document.getElementById('siteAppleTouchIcon').href = logoSquare;
+      }
+      if (typeof renderLabelsPreview === 'function') {
+        renderLabelsPreview();
       }
     }
 
@@ -3486,7 +4576,7 @@
           }
         });
         if (mobileNavGrid) {
-          mobileNavGrid.className = 'grid grid-cols-6 gap-1 px-1.5 pt-1.5';
+          mobileNavGrid.className = 'grid grid-cols-7 gap-0.5 px-1 pt-1.5';
         }
         if (btnQuickCatalogInForm) {
           btnQuickCatalogInForm.classList.remove('hidden');
@@ -3525,7 +4615,7 @@
           }
         });
         if (mobileNavGrid) {
-          mobileNavGrid.className = 'grid grid-cols-2 gap-1.5 px-2 pt-1.5';
+          mobileNavGrid.className = 'grid grid-cols-3 gap-1.5 px-2 pt-1.5';
         }
         if (btnQuickCatalogInForm) {
           btnQuickCatalogInForm.classList.add('hidden');
@@ -4012,20 +5102,25 @@
       applySidebarCollapseState();
       setTimeout(() => {
         updateMobileA4Scale();
+        updateLabelA4Scale();
       }, 260);
     }
 
     document.addEventListener('DOMContentLoaded', () => {
       initSystemDatabase();
+      initLabelStudio();
       applySidebarCollapseState();
       window.addEventListener('resize', () => {
         updateMobileA4Scale();
+        updateLabelA4Scale();
       });
       window.addEventListener('beforeprint', () => {
         resetA4ScaleForPrint();
+        resetLabelA4ScaleForPrint();
       });
       window.addEventListener('afterprint', () => {
         updateMobileA4Scale();
+        updateLabelA4Scale();
       });
     });
 
@@ -4060,6 +5155,7 @@
       const sectionDashboard = document.getElementById('sectionDashboard');
       const sectionForm = document.getElementById('sectionForm');
       const sectionQuotes = document.getElementById('sectionQuotes');
+      const sectionLabels = document.getElementById('sectionLabels');
       const sectionProducts = document.getElementById('sectionProducts');
       const sectionCompany = document.getElementById('sectionCompany');
       const sectionStaff = document.getElementById('sectionStaff');
@@ -4068,6 +5164,7 @@
       const btnDashboard = document.getElementById('tabBtnDashboard');
       const btnForm = document.getElementById('tabBtnForm');
       const btnQuotes = document.getElementById('tabBtnQuotes');
+      const btnLabels = document.getElementById('tabBtnLabels');
       const btnProducts = document.getElementById('tabBtnProducts');
       const btnCompany = document.getElementById('tabBtnCompany');
       const btnStaff = document.getElementById('tabBtnStaff');
@@ -4076,6 +5173,7 @@
       const mobTabDashboard = document.getElementById('mobTabDashboard');
       const mobTabForm = document.getElementById('mobTabForm');
       const mobTabQuotes = document.getElementById('mobTabQuotes');
+      const mobTabLabels = document.getElementById('mobTabLabels');
       const mobTabProducts = document.getElementById('mobTabProducts');
       const mobTabCompany = document.getElementById('mobTabCompany');
       const mobTabStaff = document.getElementById('mobTabStaff');
@@ -4086,11 +5184,11 @@
       const mobInactive = "py-1.5 px-1 rounded-xl text-[10px] font-semibold text-slate-500 hover:text-slate-900 flex flex-col items-center justify-center gap-0.5 transition";
       const mobActive = "py-1.5 px-1 rounded-xl text-[10px] font-bold bg-red-50 text-[#D62828] flex flex-col items-center justify-center gap-0.5 transition";
 
-      [sectionDashboard, sectionForm, sectionQuotes, sectionProducts, sectionCompany, sectionStaff, sectionConfig].forEach(sec => {
+      [sectionDashboard, sectionForm, sectionQuotes, sectionLabels, sectionProducts, sectionCompany, sectionStaff, sectionConfig].forEach(sec => {
         if (sec) sec.classList.add('hidden');
       });
 
-      [btnForm, btnQuotes].forEach(b => {
+      [btnForm, btnQuotes, btnLabels].forEach(b => {
         if (b) b.className = sidebarInactive;
       });
       if (isManagerRole()) {
@@ -4101,7 +5199,7 @@
         btnDashboard.classList.add('hidden');
       }
 
-      [mobTabForm, mobTabQuotes].forEach(b => {
+      [mobTabForm, mobTabQuotes, mobTabLabels].forEach(b => {
         if (b) b.className = mobInactive;
       });
       if (isManagerRole()) {
@@ -4123,6 +5221,13 @@
         if (btnQuotes) btnQuotes.className = sidebarActive;
         if (mobTabQuotes) mobTabQuotes.className = mobActive;
         renderSavedQuotesTable();
+      } else if (tab === 'labels') {
+        if (sectionLabels) sectionLabels.classList.remove('hidden');
+        if (btnLabels) btnLabels.className = sidebarActive;
+        if (mobTabLabels) mobTabLabels.className = mobActive;
+        populateLabelCatalogSuggestions();
+        renderLabelsPreview();
+        requestAnimationFrame(() => updateLabelA4Scale());
       } else if (tab === 'products') {
         if (sectionProducts) sectionProducts.classList.remove('hidden');
         if (btnProducts) btnProducts.className = sidebarActive;
@@ -5459,6 +6564,861 @@
 
       res = res.trim();
       return res.charAt(0).toUpperCase() + res.slice(1) + " đồng./";
+    }
+
+    // ==================== SANWAY PREMIUM PRODUCT & INSPECTION LABEL STUDIO ====================
+    const STORAGE_KEY_LABELS = 'SANWAY_LABEL_CONFIG_V4';
+    let labelPreviewZoomMode = 'fit'; // 'fit' | '100'
+    let labelStampUidCounter = 0;
+
+    function getDefaultLabelDates() {
+      const today = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      const inspectIso = `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
+      const nextDateObj = new Date(today.getFullYear(), today.getMonth() + 6, today.getDate());
+      const nextIso = `${nextDateObj.getFullYear()}-${pad(nextDateObj.getMonth() + 1)}-${pad(nextDateObj.getDate())}`;
+      return { inspectIso, nextIso };
+    }
+
+    function createDefaultLabelConfig() {
+      const { inspectIso, nextIso } = getDefaultLabelDates();
+      const company = (typeof masterData !== 'undefined' && masterData && masterData.company)
+        ? masterData.company
+        : DEFAULT_COMPANY;
+      return {
+        productName: 'BÌNH MT5',
+        mixedMode: false,
+        mixedItems: [
+          { name: 'BÌNH MT5', count: 6 },
+          { name: 'BÌNH MFZL4', count: 6 }
+        ],
+        inspectDate: inspectIso,
+        nextDate: nextIso,
+        cycleMonths: 6,
+        showNextDate: true,
+        titleVi: 'TEM KIỂM TRA',
+        titleEn: 'sanway.vn',
+        visualStyle: 'executive', // 'executive' | 'shield' | 'certificate'
+        showEmbossedLogo: true,
+        showWatermark: true,
+        watermarkOpacity: 10,
+        stampSource: 'vector_sanway', // 'vector_sanway' | 'company_crop' | 'company_full' | 'custom_upload' | 'none'
+        stampCenterText: 'ĐÃ KIỂM TRA',
+        stampBottomText: 'TP. HẢI PHÒNG • PCCC',
+        customStampDataUrl: '',
+        stampDiameterMm: 31, // Chuẩn đường kính con dấu tròn DN (30-36mm), đồng nhất 100% mọi tem, nằm gọn trong khung trắng
+        stampOpacity: 74,
+        stampMaxTilt: 14, // Biên độ xoay trái/phải tự nhiên (±deg)
+        stampRandomize: true, // Đóng dấu cao/thấp & xoay trái/phải khác nhau giữa các tem
+        stampSeed: 4079,
+        companyName: (company.fullName || 'CÔNG TY CỔ PHẦN SANWAY').toUpperCase(),
+        companyHotline: company.hotline || '0936.888.666',
+        companyEmail: 'sanway.pccc@gmail.com',
+        showHotline: true,
+        showSerial: false,
+        sizePreset: '85x45', // '85x45' | '90x46' | '80x44' | '75x40' | 'custom'
+        labelWidthMm: 85,
+        labelHeightMm: 45,
+        sheetCount: 1,
+        cutStyle: 'solid' // 'solid' | 'dashed' | 'none'
+      };
+    }
+
+    let labelConfig = createDefaultLabelConfig();
+
+    function loadSavedLabelConfig() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_LABELS);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            labelConfig = Object.assign(createDefaultLabelConfig(), parsed);
+            if (!Array.isArray(labelConfig.mixedItems) || !labelConfig.mixedItems.length) {
+              labelConfig.mixedItems = [{ name: 'BÌNH MT5', count: 7 }, { name: 'BÌNH MFZL4', count: 7 }];
+            }
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveLabelConfig() {
+      try {
+        localStorage.setItem(STORAGE_KEY_LABELS, JSON.stringify(labelConfig));
+      } catch (e) {}
+    }
+
+    function formatIsoToVNDate(isoStr) {
+      if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return isoStr || '--/--/----';
+      const [y, m, d] = isoStr.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
+    function addMonthsToIso(isoStr, months) {
+      if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return '';
+      const [y, m, d] = isoStr.split('-').map(Number);
+      const dt = new Date(y, m - 1 + months, d);
+      const pad = n => String(n).padStart(2, '0');
+      return `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}`;
+    }
+
+    // Tính số cột × hàng tối ưu trên tờ A4 (210 × 297 mm, lề in an toàn 7mm trái/phải, 6.5mm trên/dưới)
+    function computeA4GridMetrics(wMm, hMm) {
+      const w = Math.max(45, Math.min(190, Number(wMm) || 85));
+      const h = Math.max(24, Math.min(130, Number(hMm) || 45));
+      const gap = (w <= 64 || h <= 34) ? 2.0 : (h >= 45 && h <= 48 ? 1.6 : 2.8);
+      const usableW = 196;
+      const usableH = 284;
+      const cols = Math.max(1, Math.floor((usableW + gap) / (w + gap)));
+      const rows = Math.max(1, Math.floor((usableH + gap) / (h + gap)));
+      return { w, h, gap, cols, rows, perPage: cols * rows };
+    }
+
+    function getLabelSizeTier(wMm, hMm) {
+      if (wMm < 64 || hMm < 35) return 'mini';
+      if (wMm < 78 || hMm < 41) return 'compact';
+      if (wMm >= 115 || hMm >= 62) return 'xlarge';
+      if (wMm >= 92 || hMm >= 50) return 'large';
+      return 'standard';
+    }
+
+    // Bộ sinh số giả ngẫu nhiên ổn định theo seed + vị trí tem (giúp từng tem có vị trí đóng dấu khác nhau tự nhiên như đóng tay thật)
+    function seededUnitRandom(seed, salt) {
+      let t = (Math.imul((seed ^ salt) | 0, 0x27d4eb2d) + 0x165667b1) | 0;
+      t = Math.imul(t ^ (t >>> 15), 0x85ebca6b);
+      t = Math.imul(t ^ (t >>> 13), 0xc2b2ae35);
+      return ((t ^ (t >>> 16)) >>> 0) / 4294967296;
+    }
+
+    // Tính tọa độ (cao/thấp, trái/phải) và góc xoay (nghiêng trái/phải) của con dấu cho từng tem:
+    // - ĐƯỜNG KÍNH BẰNG NHAU 100% trên toàn bộ tem
+    // - NẰM GỌN HOÀN TOÀN BÊN TRONG KHUNG TRẮNG (không bao giờ tràn lên viền đen Header, viền đen Footer hay lấn sang Logo vuông)
+    function computeStampPlacementForLabel(labelIdx, cfg, wMm, hMm) {
+      const tier = getLabelSizeTier(wMm, hMm);
+      const headerMap = { mini: 3.8, compact: 4.7, standard: 5.5, large: 6.7, xlarge: 8.0 };
+      const footerMap = { mini: 3.0, compact: 3.7, standard: 4.4, large: 5.1, xlarge: 5.9 };
+      const headerMm = headerMap[tier];
+      const footerMm = footerMap[tier];
+      const safePadMm = tier === 'mini' ? 0.45 : 0.7;
+
+      const innerBodyH = Math.max(12, hMm - headerMm - footerMm - safePadMm * 2);
+      const requestedDiameter = Math.max(14, Math.min(42, Number(cfg.stampDiameterMm) || 31));
+      // Giữ đường kính đồng nhất 100% trên mọi tem, đồng thời tự động không vượt quá chiều cao khung trắng
+      const diameter = +Math.min(requestedDiameter, innerBodyH).toFixed(2);
+
+      // Giới hạn tuyệt đối trong vùng nội dung trắng bên trái (trước khung Logo vuông)
+      const minLeft = tier === 'mini' ? 1.8 : 2.8;
+      const maxLeft = Math.max(minLeft + 0.5, wMm * 0.66 - diameter - 1.2);
+      const minTop = headerMm + safePadMm;
+      const maxTop = Math.max(minTop, hMm - footerMm - safePadMm - diameter);
+
+      const centerLeft = (minLeft + maxLeft) / 2;
+      const centerTop = (minTop + maxTop) / 2;
+
+      if (!cfg.stampRandomize) {
+        return {
+          diameterMm: diameter,
+          leftMm: +centerLeft.toFixed(2),
+          topMm: +centerTop.toFixed(2),
+          rotateDeg: -6
+        };
+      }
+
+      const seed = Number(cfg.stampSeed) || 4079;
+      const maxTilt = Math.max(4, Math.min(24, Number(cfg.stampMaxTilt) || 14));
+
+      const rY = seededUnitRandom(seed, labelIdx * 17 + 3);
+      const rX = seededUnitRandom(seed, labelIdx * 17 + 7);
+      const rRot = seededUnitRandom(seed, labelIdx * 17 + 13);
+
+      // Xen kẽ cao/thấp trong đúng biên an toàn [minTop, maxTop] — tuyệt đối không tràn lên viền đen
+      const availVertHalf = (maxTop - minTop) / 2;
+      const vertSign = (labelIdx % 2 === 0 ? 1 : -1) * (rY > 0.22 ? 1 : -1);
+      const dyMm = vertSign * availVertHalf * (0.4 + rY * 0.6);
+
+      // Dao động ngang tự nhiên trong vùng chữ bên trái [minLeft, maxLeft]
+      const availHorizHalf = (maxLeft - minLeft) / 2;
+      const dxMm = (rX - 0.5) * 2 * Math.min(availHorizHalf, 8.5);
+
+      // Dao động xoay trái (-) và xoay phải (+) tự nhiên
+      const rotSign = ((labelIdx + (rRot > 0.68 ? 1 : 0)) % 2 === 0) ? -1 : 1;
+      const rotMag = 2.5 + rRot * (maxTilt - 2.5);
+      const rotateDeg = +(rotSign * rotMag).toFixed(1);
+
+      const leftMm = Math.max(minLeft, Math.min(maxLeft, centerLeft + dxMm));
+      const topMm = Math.max(minTop, Math.min(maxTop, centerTop + dyMm));
+
+      return {
+        diameterMm: diameter,
+        leftMm: +leftMm.toFixed(2),
+        topMm: +topMm.toFixed(2),
+        rotateDeg
+      };
+    }
+
+    function randomizeLabelStamps() {
+      labelConfig.stampSeed = Math.floor(Math.random() * 900000) + 1000;
+      if (!labelConfig.stampRandomize) {
+        labelConfig.stampRandomize = true;
+        const chk = document.getElementById('labelStampRandomize');
+        if (chk) chk.checked = true;
+      }
+      saveLabelConfig();
+      renderLabelsPreview();
+      showToast('Đã xáo trộn vị trí cao/thấp & góc xoay con dấu tự nhiên cho toàn bộ tem!');
+    }
+
+    function initLabelStudio() {
+      loadSavedLabelConfig();
+      syncLabelInputsFromConfig();
+      populateLabelCatalogSuggestions();
+      renderMixedLabelRowsUI();
+      renderLabelsPreview();
+    }
+
+    function populateLabelCatalogSuggestions() {
+      const dl = document.getElementById('labelCatalogDatalist');
+      if (!dl) return;
+      const presets = [
+        'BÌNH MT5',
+        'BÌNH MT3',
+        'BÌNH BỘT ABC - MFZL4',
+        'BÌNH BỘT ABC - MFZL8',
+        'BÌNH BỘT BC - MFZ4',
+        'BÌNH CẦU CHỮA CHÁY TỰ ĐỘNG',
+        'TỦ CHỮA CHÁY VÁCH TƯỜNG',
+        'VAN GÓC & VÒI CHỮA CHÁY',
+        'ĐẦU BÁO KHÓI QUANG HỌC',
+        'ĐÈN CHIẾU SÁNG SỰ CỐ',
+        'BƠM CHỮA CHÁY ĐIỆN / DIESEL'
+      ];
+      const catalogNames = (Array.isArray(itemsData) ? itemsData : []).map(it => (it.name || '').toUpperCase()).filter(Boolean);
+      const allUnique = [...new Set([...presets, ...catalogNames])];
+      dl.innerHTML = allUnique.map(name => `<option value="${escapeHtml(name)}"></option>`).join('');
+    }
+
+    function syncLabelInputsFromConfig() {
+      const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+      const setChk = (id, v) => { const el = document.getElementById(id); if (el) el.checked = Boolean(v); };
+
+      setVal('labelProductName', labelConfig.productName);
+      setChk('labelMixedMode', labelConfig.mixedMode);
+      setVal('labelInspectDate', labelConfig.inspectDate);
+      setVal('labelNextDate', labelConfig.nextDate);
+      setChk('labelShowNextDate', labelConfig.showNextDate);
+      setVal('labelTitleVi', labelConfig.titleVi);
+      setVal('labelTitleEn', labelConfig.titleEn);
+      setChk('labelShowEmbossedLogo', labelConfig.showEmbossedLogo);
+      setChk('labelShowWatermark', labelConfig.showWatermark);
+      setVal('labelWatermarkOpacity', labelConfig.watermarkOpacity);
+      setVal('labelStampSource', labelConfig.stampSource);
+      setVal('labelStampCenterText', labelConfig.stampCenterText);
+      setVal('labelStampBottomText', labelConfig.stampBottomText);
+      setChk('labelStampRandomize', labelConfig.stampRandomize);
+      setVal('labelStampSize', labelConfig.stampDiameterMm);
+      setVal('labelStampOpacity', labelConfig.stampOpacity);
+      setVal('labelStampRotate', labelConfig.stampMaxTilt);
+      setVal('labelCompanyName', labelConfig.companyName);
+      setVal('labelCompanyHotline', labelConfig.companyHotline);
+      setVal('labelCompanyEmail', labelConfig.companyEmail || 'sanway.pccc@gmail.com');
+      setChk('labelShowHotline', labelConfig.showHotline);
+      setChk('labelShowSerial', labelConfig.showSerial);
+      setVal('labelSizePreset', labelConfig.sizePreset || '85x45');
+      setVal('labelWidthMm', String(labelConfig.labelWidthMm || 85));
+      setVal('labelHeightMm', String(labelConfig.labelHeightMm || 45));
+      setVal('labelSheetCount', String(labelConfig.sheetCount));
+      setVal('labelCutStyle', labelConfig.cutStyle);
+
+      updateLabelControlVisibility();
+      updateLabelStyleButtonsUI();
+      updateLabelCycleButtonsUI();
+    }
+
+    function updateLabelCycleButtonsUI() {
+      [3, 6, 12].forEach(m => {
+        const btn = document.getElementById(`btnLabelCycle_${m}`);
+        if (!btn) return;
+        if (Number(labelConfig.cycleMonths) === m) {
+          btn.className = 'px-2.5 py-1 rounded-lg bg-[#D62828] text-white text-[10.5px] font-extrabold shadow-xs transition';
+        } else {
+          btn.className = 'px-2.5 py-1 rounded-lg bg-white hover:bg-[#D62828] hover:text-white text-[10.5px] font-extrabold text-slate-700 border border-red-200/80 transition';
+        }
+      });
+    }
+
+    function updateLabelControlVisibility() {
+      const singleBox = document.getElementById('labelSingleProductBox');
+      const mixedBox = document.getElementById('labelMixedProductBox');
+      if (singleBox && mixedBox) {
+        singleBox.classList.toggle('hidden', labelConfig.mixedMode);
+        mixedBox.classList.toggle('hidden', !labelConfig.mixedMode);
+      }
+
+      const vecFields = document.getElementById('labelVectorStampFields');
+      const customBox = document.getElementById('labelCustomStampUploadBox');
+      const ctrlBox = document.getElementById('labelStampControlsBox');
+      if (vecFields) vecFields.classList.toggle('hidden', labelConfig.stampSource !== 'vector_sanway');
+      if (customBox) customBox.classList.toggle('hidden', labelConfig.stampSource !== 'custom_upload');
+      if (ctrlBox) ctrlBox.classList.toggle('hidden', labelConfig.stampSource === 'none');
+
+      const wmText = document.getElementById('labelWatermarkValText');
+      if (wmText) wmText.textContent = `${labelConfig.watermarkOpacity}%`;
+      const sSize = document.getElementById('labelStampSizeVal');
+      if (sSize) sSize.textContent = `${labelConfig.stampDiameterMm}mm`;
+      const sOp = document.getElementById('labelStampOpacityVal');
+      if (sOp) sOp.textContent = `${labelConfig.stampOpacity}%`;
+      const sRot = document.getElementById('labelStampRotateVal');
+      if (sRot) sRot.textContent = `±${labelConfig.stampMaxTilt}°`;
+    }
+
+    function updateLabelStyleButtonsUI() {
+      ['executive', 'shield', 'certificate'].forEach(st => {
+        const btn = document.getElementById(`btnLabelStyle_${st}`);
+        if (!btn) return;
+        if (labelConfig.visualStyle === st) {
+          btn.className = 'label-style-btn p-2.5 rounded-xl border-2 border-[#D62828] bg-red-50/40 text-left transition shadow-xs';
+        } else {
+          btn.className = 'label-style-btn p-2.5 rounded-xl border border-slate-200 bg-white hover:border-slate-400 text-left transition';
+        }
+      });
+    }
+
+    function onLabelSizePresetChanged() {
+      const presetEl = document.getElementById('labelSizePreset');
+      const preset = presetEl ? presetEl.value : '85x45';
+      labelConfig.sizePreset = preset;
+      // [widthMm, heightMm, suggestedStampDiameterMm]
+      const map = {
+        '50x28':  [50, 28, 17],
+        '62x32':  [62, 32, 21],
+        '63x42':  [63, 42, 28],
+        '75x38':  [75, 38, 26],
+        '85x45':  [85, 45, 31],
+        '95x52':  [95, 52, 36],
+        '95x66':  [95, 66, 36],
+        '140x65': [140, 65, 36]
+      };
+      if (map[preset]) {
+        labelConfig.labelWidthMm = map[preset][0];
+        labelConfig.labelHeightMm = map[preset][1];
+        labelConfig.stampDiameterMm = map[preset][2];
+        const wEl = document.getElementById('labelWidthMm');
+        const hEl = document.getElementById('labelHeightMm');
+        const sEl = document.getElementById('labelStampSize');
+        if (wEl) wEl.value = String(labelConfig.labelWidthMm);
+        if (hEl) hEl.value = String(labelConfig.labelHeightMm);
+        if (sEl) sEl.value = String(labelConfig.stampDiameterMm);
+        updateLabelControlVisibility();
+      }
+      saveLabelConfig();
+      renderLabelsPreview();
+    }
+
+    function onCustomLabelDimInput() {
+      const wEl = document.getElementById('labelWidthMm');
+      const hEl = document.getElementById('labelHeightMm');
+      labelConfig.labelWidthMm = Math.max(45, Math.min(190, parseInt(wEl?.value || '85', 10) || 85));
+      labelConfig.labelHeightMm = Math.max(24, Math.min(130, parseInt(hEl?.value || '45', 10) || 45));
+      const key = `${labelConfig.labelWidthMm}x${labelConfig.labelHeightMm}`;
+      const known = ['50x28', '62x32', '63x42', '75x38', '85x45', '95x52', '95x66', '140x65'];
+      labelConfig.sizePreset = known.includes(key) ? key : 'custom';
+      const presetEl = document.getElementById('labelSizePreset');
+      if (presetEl) presetEl.value = labelConfig.sizePreset;
+      saveLabelConfig();
+      renderLabelsPreview();
+    }
+
+    function setLabelVisualStyle(styleName) {
+      labelConfig.visualStyle = styleName;
+      updateLabelStyleButtonsUI();
+      saveLabelConfig();
+      renderLabelsPreview();
+    }
+
+    function quickSetLabelProduct(name) {
+      labelConfig.productName = name;
+      const el = document.getElementById('labelProductName');
+      if (el) el.value = name;
+      saveLabelConfig();
+      renderLabelsPreview();
+    }
+
+    function onInspectDateChanged() {
+      const inspEl = document.getElementById('labelInspectDate');
+      if (!inspEl) return;
+      labelConfig.inspectDate = inspEl.value;
+      if (labelConfig.inspectDate && labelConfig.cycleMonths) {
+        const nextIso = addMonthsToIso(labelConfig.inspectDate, labelConfig.cycleMonths);
+        labelConfig.nextDate = nextIso;
+        const nextEl = document.getElementById('labelNextDate');
+        if (nextEl) nextEl.value = nextIso;
+      }
+      saveLabelConfig();
+      renderLabelsPreview();
+    }
+
+    function applyLabelCycleMonths(months) {
+      labelConfig.cycleMonths = months;
+      const inspEl = document.getElementById('labelInspectDate');
+      const baseIso = (inspEl && inspEl.value) ? inspEl.value : getDefaultLabelDates().inspectIso;
+      labelConfig.inspectDate = baseIso;
+      labelConfig.nextDate = addMonthsToIso(baseIso, months);
+      const nextEl = document.getElementById('labelNextDate');
+      if (nextEl) nextEl.value = labelConfig.nextDate;
+      updateLabelCycleButtonsUI();
+      saveLabelConfig();
+      renderLabelsPreview();
+      showToast(`Đã cập nhật ngày kiểm tra tới (+${months} tháng): ${formatIsoToVNDate(labelConfig.nextDate)}`);
+    }
+
+    function toggleLabelMixedMode() {
+      const chk = document.getElementById('labelMixedMode');
+      labelConfig.mixedMode = Boolean(chk && chk.checked);
+      updateLabelControlVisibility();
+      renderMixedLabelRowsUI();
+      saveLabelConfig();
+      renderLabelsPreview();
+    }
+
+    function renderMixedLabelRowsUI() {
+      const box = document.getElementById('labelMixedRowsContainer');
+      if (!box) return;
+      box.innerHTML = labelConfig.mixedItems.map((row, idx) => `
+        <div class="flex items-center gap-1.5">
+          <input type="text" list="labelCatalogDatalist" value="${escapeHtml(row.name)}"
+            oninput="updateMixedLabelRow(${idx}, 'name', this.value)"
+            placeholder="Tên sản phẩm..."
+            class="erp-input py-1.5 px-2.5 text-xs font-bold uppercase flex-1">
+          <input type="number" min="1" max="120" value="${Number(row.count) || 1}"
+            oninput="updateMixedLabelRow(${idx}, 'count', this.value)"
+            title="Số lượng tem"
+            class="erp-input py-1.5 px-2 text-xs font-extrabold text-center w-16 tabular-nums">
+          <button type="button" onclick="removeMixedLabelRow(${idx})" class="w-8 h-8 rounded-lg bg-white border border-slate-200 hover:bg-red-50 hover:text-[#D62828] text-slate-400 flex items-center justify-center text-xs shrink-0">
+            <i class="fa-solid fa-trash-can"></i>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function addMixedLabelRow() {
+      labelConfig.mixedItems.push({ name: 'BÌNH MT3', count: 4 });
+      renderMixedLabelRowsUI();
+      saveLabelConfig();
+      renderLabelsPreview();
+    }
+
+    function updateMixedLabelRow(idx, field, val) {
+      if (!labelConfig.mixedItems[idx]) return;
+      if (field === 'count') {
+        labelConfig.mixedItems[idx].count = Math.max(1, Math.min(200, parseInt(val, 10) || 1));
+      } else {
+        labelConfig.mixedItems[idx].name = val;
+      }
+      saveLabelConfig();
+      renderLabelsPreview();
+    }
+
+    function removeMixedLabelRow(idx) {
+      if (labelConfig.mixedItems.length <= 1) {
+        showToast('Cần giữ tối thiểu 1 dòng sản phẩm!', true);
+        return;
+      }
+      labelConfig.mixedItems.splice(idx, 1);
+      renderMixedLabelRowsUI();
+      saveLabelConfig();
+      renderLabelsPreview();
+    }
+
+    function handleCustomLabelStampUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        labelConfig.customStampDataUrl = e.target.result;
+        labelConfig.stampSource = 'custom_upload';
+        saveLabelConfig();
+        renderLabelsPreview();
+        showToast('Đã tải ảnh con dấu riêng cho bộ tem!');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function updateLabelFromInputs() {
+      const val = (id, fb) => { const el = document.getElementById(id); return el ? el.value : fb; };
+      const chk = (id, fb) => { const el = document.getElementById(id); return el ? el.checked : fb; };
+
+      labelConfig.productName = val('labelProductName', 'BÌNH MT5');
+      labelConfig.inspectDate = val('labelInspectDate', labelConfig.inspectDate);
+      labelConfig.nextDate = val('labelNextDate', labelConfig.nextDate);
+      labelConfig.showNextDate = chk('labelShowNextDate', true);
+      labelConfig.titleVi = val('labelTitleVi', 'TEM KIỂM TRA');
+      labelConfig.titleEn = val('labelTitleEn', 'sanway.vn');
+      labelConfig.showEmbossedLogo = chk('labelShowEmbossedLogo', true);
+      labelConfig.showWatermark = chk('labelShowWatermark', true);
+      labelConfig.watermarkOpacity = Math.max(3, Math.min(20, parseInt(val('labelWatermarkOpacity', '10'), 10) || 10));
+      labelConfig.stampSource = val('labelStampSource', 'vector_sanway');
+      labelConfig.stampCenterText = val('labelStampCenterText', 'ĐÃ KIỂM TRA');
+      labelConfig.stampBottomText = val('labelStampBottomText', 'TP. HẢI PHÒNG • PCCC');
+      labelConfig.stampRandomize = chk('labelStampRandomize', true);
+      labelConfig.stampDiameterMm = Math.max(14, Math.min(42, parseInt(val('labelStampSize', '31'), 10) || 31));
+      labelConfig.stampOpacity = Math.max(45, Math.min(100, parseInt(val('labelStampOpacity', '74'), 10) || 74));
+      labelConfig.stampMaxTilt = Math.max(4, Math.min(24, parseInt(val('labelStampRotate', '14'), 10) || 14));
+      labelConfig.companyName = val('labelCompanyName', 'CÔNG TY CỔ PHẦN SANWAY');
+      labelConfig.companyHotline = val('labelCompanyHotline', '0936.888.666');
+      labelConfig.companyEmail = val('labelCompanyEmail', 'sanway.pccc@gmail.com');
+      labelConfig.showHotline = chk('labelShowHotline', true);
+      labelConfig.showSerial = chk('labelShowSerial', false);
+      labelConfig.sheetCount = Math.max(1, Math.min(10, parseInt(val('labelSheetCount', '1'), 10) || 1));
+      labelConfig.cutStyle = val('labelCutStyle', 'solid');
+
+      updateLabelControlVisibility();
+      saveLabelConfig();
+      renderLabelsPreview();
+    }
+
+    function resetLabelConfigToDefault() {
+      labelConfig = createDefaultLabelConfig();
+      saveLabelConfig();
+      syncLabelInputsFromConfig();
+      renderMixedLabelRowsUI();
+      renderLabelsPreview();
+      showToast('Đã khôi phục mẫu tem SANWAY gọn đẹp mặc định!');
+    }
+
+    function buildSanwayVectorStampSvg(topText, centerText, bottomText, uid) {
+      const safeTop = escapeHtml((topText || 'CÔNG TY CỔ PHẦN SANWAY').toUpperCase());
+      const safeCenter = escapeHtml((centerText || 'ĐÃ KIỂM TRA').toUpperCase());
+      const safeBottom = escapeHtml((bottomText || 'TP. HẢI PHÒNG • PCCC').toUpperCase());
+      const topFontSize = safeTop.length > 28 ? 9.5 : (safeTop.length > 22 ? 11 : 12.2);
+      const centerFontSize = safeCenter.length > 13 ? 10.5 : 12.2;
+      const bottomFontSize = safeBottom.length > 22 ? 9.5 : 10.8;
+
+      return `
+        <svg viewBox="0 0 180 180" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-label="Con dấu mộc đỏ SANWAY">
+          <defs>
+            <path id="swTopArc_${uid}" d="M 24,90 A 66,66 0 1,1 156,90" fill="none" />
+            <path id="swBotArc_${uid}" d="M 20,90 A 70,70 0 0,0 160,90" fill="none" />
+          </defs>
+          <circle cx="90" cy="90" r="85" fill="none" stroke="#C81E1E" stroke-width="3.6" />
+          <circle cx="90" cy="90" r="79.5" fill="none" stroke="#C81E1E" stroke-width="1.15" />
+          <circle cx="90" cy="90" r="52" fill="none" stroke="#C81E1E" stroke-width="1.5" />
+          <circle cx="90" cy="90" r="47.5" fill="none" stroke="#C81E1E" stroke-width="0.7" stroke-dasharray="2.4 2.4" />
+
+          <text fill="#C81E1E" font-size="${topFontSize}" font-weight="800" letter-spacing="0.8" font-family="'Plus Jakarta Sans', Arial, sans-serif">
+            <textPath href="#swTopArc_${uid}" startOffset="50%" text-anchor="middle" dominant-baseline="central">${safeTop}</textPath>
+          </text>
+
+          <text fill="#C81E1E" font-size="${bottomFontSize}" font-weight="800" letter-spacing="0.9" font-family="'Plus Jakarta Sans', Arial, sans-serif">
+            <textPath href="#swBotArc_${uid}" startOffset="50%" text-anchor="middle" dominant-baseline="central">${safeBottom}</textPath>
+          </text>
+
+          <text x="23" y="94" fill="#C81E1E" font-size="11" text-anchor="middle">★</text>
+          <text x="157" y="94" fill="#C81E1E" font-size="11" text-anchor="middle">★</text>
+
+          <text x="90" y="72" fill="#C81E1E" font-size="9.5" font-weight="900" letter-spacing="1.6" text-anchor="middle" font-family="'Plus Jakarta Sans', Arial, sans-serif">SANWAY</text>
+          <line x1="50" y1="78.5" x2="130" y2="78.5" stroke="#C81E1E" stroke-width="1" />
+          <text x="90" y="94.5" fill="#C81E1E" font-size="${centerFontSize}" font-weight="900" letter-spacing="0.3" text-anchor="middle" font-family="'Plus Jakarta Sans', Arial, sans-serif">${safeCenter}</text>
+          <line x1="50" y1="103" x2="130" y2="103" stroke="#C81E1E" stroke-width="1" />
+          <text x="90" y="115.5" fill="#C81E1E" font-size="7.8" font-weight="800" letter-spacing="1.2" text-anchor="middle" font-family="'Plus Jakarta Sans', Arial, sans-serif">INSPECTED</text>
+        </svg>
+      `;
+    }
+
+    function buildSingleLabelCardHtml(productName, labelIndex, metrics) {
+      const cfg = labelConfig;
+      const logoOfficial = getActiveAsset('logo_official') || getActiveAsset('logo_horizontal');
+      const sysStamp = getActiveAsset('stamp');
+
+      const wmOpacity = ((cfg.watermarkOpacity || 10) / 100).toFixed(3);
+      const stampOpacity = ((cfg.stampOpacity || 74) / 100).toFixed(2);
+      const cutClass = cfg.cutStyle === 'dashed' ? 'sw-cut-dashed' : (cfg.cutStyle === 'none' ? 'sw-cut-none' : 'sw-cut-solid');
+      const styleClass = `sw-style-${cfg.visualStyle || 'executive'}`;
+      const tier = getLabelSizeTier(metrics.w, metrics.h);
+      const sizeClass = tier === 'standard' ? '' : `sw-${tier}`;
+
+      // Tính vị trí & góc xoay con dấu (ĐƯỜNG KÍNH ĐỒNG NHẤT 100% giữa mọi tem, vị trí cao/thấp & xoay trái/phải tự nhiên)
+      const placement = computeStampPlacementForLabel(labelIndex, cfg, metrics.w, metrics.h);
+      const d = placement.diameterMm;
+
+      let stampOverlayHtml = '';
+      if (cfg.stampSource !== 'none') {
+        const stylePos = `width:${d}mm;height:${d}mm;left:${placement.leftMm}mm;top:${placement.topMm}mm;opacity:${stampOpacity};transform:rotate(${placement.rotateDeg}deg);`;
+        if (cfg.stampSource === 'vector_sanway') {
+          const uid = ++labelStampUidCounter;
+          stampOverlayHtml = `
+            <div class="sw-stamp-overlay" style="${stylePos}">
+              ${buildSanwayVectorStampSvg(cfg.companyName, cfg.stampCenterText, cfg.stampBottomText, uid)}
+            </div>
+          `;
+        } else if (cfg.stampSource === 'company_crop' && sysStamp) {
+          stampOverlayHtml = `
+            <div class="sw-stamp-overlay" style="${stylePos}">
+              <img src="${sysStamp}" alt="Con dấu" class="sw-stamp-img-cropped">
+            </div>
+          `;
+        } else if (cfg.stampSource === 'company_full' && sysStamp) {
+          stampOverlayHtml = `
+            <div class="sw-stamp-overlay" style="width:${(d * 1.32).toFixed(2)}mm;height:${d}mm;left:${placement.leftMm}mm;top:${placement.topMm}mm;opacity:${stampOpacity};transform:rotate(${placement.rotateDeg}deg);">
+              <img src="${sysStamp}" alt="Con dấu" class="sw-stamp-img-full">
+            </div>
+          `;
+        } else if (cfg.stampSource === 'custom_upload' && cfg.customStampDataUrl) {
+          stampOverlayHtml = `
+            <div class="sw-stamp-overlay" style="${stylePos}">
+              <img src="${cfg.customStampDataUrl}" alt="Con dấu" class="sw-stamp-img-full">
+            </div>
+          `;
+        } else {
+          const uid = ++labelStampUidCounter;
+          stampOverlayHtml = `
+            <div class="sw-stamp-overlay" style="${stylePos}">
+              ${buildSanwayVectorStampSvg(cfg.companyName, cfg.stampCenterText, cfg.stampBottomText, uid)}
+            </div>
+          `;
+        }
+      }
+
+      const serialCode = `SW-${String(labelIndex + 1).padStart(3, '0')}`;
+      const cleanProdName = (productName || 'BÌNH MT5').trim();
+      const prodLenClass = cleanProdName.length > 22 ? 'sw-prod-xlong' : (cleanProdName.length > 14 ? 'sw-prod-long' : '');
+
+      return `
+        <div class="sw-label-card ${styleClass} ${cutClass} ${sizeClass}">
+          <div class="sw-left-accent"></div>
+          <div class="sw-security-mesh"></div>
+
+          <!-- LOGO CHÌM (WATERMARK SANWAY TINH TẾ TRONG NỀN) -->
+          ${cfg.showWatermark && logoOfficial ? `<img src="${logoOfficial}" alt="" class="sw-label-watermark" style="opacity:${wmOpacity};">` : ''}
+
+          <!-- CON DẤU MỘC ĐỎ ĐÓNG CHÈN TRỰC TIẾP LÊN NỘI DUNG (NHƯ ĐÓNG DẤU THẬT) -->
+          ${stampOverlayHtml}
+
+          <!-- HEADER: TIÊU ĐỀ NGẮN GỌN "TEM KIỂM TRA" + WEBSITE "sanway.vn" -->
+          <div class="sw-label-header">
+            <div class="sw-header-left">
+              <span class="sw-header-pip"></span>
+              <div class="sw-title-vi">${escapeHtml(cfg.titleVi || 'TEM KIỂM TRA')}</div>
+            </div>
+            <div class="sw-title-en">${escapeHtml(cfg.titleEn || 'sanway.vn')}</div>
+          </div>
+
+          <!-- BODY 2 CỘT: TRÁI THÔNG SỐ SẢN PHẨM & NGÀY KIỂM TRA NỔI BẬT | PHẢI SHOWCASE LOGO VUÔNG SANWAY NỔI -->
+          <div class="sw-label-body">
+            <div class="sw-info-col">
+              <div class="sw-product-box">
+                <div class="sw-field-kicker">TÊN THIẾT BỊ:</div>
+                <div class="sw-product-value ${prodLenClass}">${escapeHtml(cleanProdName)}</div>
+              </div>
+
+              <div class="sw-date-rows">
+                <div class="sw-date-row">
+                  <div class="sw-date-label-wrap">
+                    <span class="sw-date-label-vi">NGÀY KIỂM TRA:</span>
+                    <span class="sw-date-label-en">(DATE OF INSPECTION)</span>
+                  </div>
+                  <div class="sw-date-val">${escapeHtml(formatIsoToVNDate(cfg.inspectDate))}</div>
+                </div>
+
+                ${cfg.showNextDate ? `
+                  <div class="sw-date-row is-next">
+                    <div class="sw-date-label-wrap">
+                      <span class="sw-date-label-vi">NGÀY KIỂM TRA TỚI:</span>
+                      <span class="sw-date-label-en">(NEXT INSPECTION DATE)</span>
+                    </div>
+                    <div class="sw-date-val">${escapeHtml(formatIsoToVNDate(cfg.nextDate))}</div>
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+
+            <!-- CỘT PHẢI: KHUNG TRƯNG BÀY LOGO VUÔNG NỔI SANWAY -->
+            <div class="sw-brand-col">
+              ${cfg.showSerial ? `<span class="sw-serial-chip">${serialCode}</span>` : ''}
+              <div class="sw-square-logo-slot">
+                ${cfg.showEmbossedLogo && logoOfficial
+                  ? `<img src="${logoOfficial}" alt="SANWAY Logo" class="sw-square-logo-embossed">`
+                  : `<span style="font-size:8pt;font-weight:900;color:#D62828;letter-spacing:0.06em;">SANWAY</span>`}
+              </div>
+            </div>
+          </div>
+
+          <!-- CHÂN TEM: TÊN CÔNG TY + SĐT & EMAIL -->
+          <div class="sw-label-footer">
+            <div class="sw-footer-company">${escapeHtml(cfg.companyName || 'CÔNG TY CỔ PHẦN SANWAY')}</div>
+            ${cfg.showHotline && (cfg.companyHotline || cfg.companyEmail) ? `
+              <div class="sw-footer-contact">
+                ${cfg.companyHotline ? `<b>${escapeHtml(cfg.companyHotline)}</b>` : ''}
+                ${cfg.companyHotline && cfg.companyEmail ? `<span class="sw-footer-sep">•</span>` : ''}
+                ${cfg.companyEmail ? `<span>${escapeHtml(cfg.companyEmail)}</span>` : ''}
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLabelsPreview() {
+      const container = document.getElementById('labelPagesContainer');
+      const zoomContainer = document.getElementById('labelSingleZoomContainer');
+      if (!container) return;
+
+      const metrics = computeA4GridMetrics(labelConfig.labelWidthMm, labelConfig.labelHeightMm);
+      const dimChip = document.getElementById('labelDimensionChip');
+      if (dimChip) {
+        dimChip.textContent = `${metrics.w} × ${metrics.h} mm • ${metrics.perPage} tem/A4 (${metrics.cols}×${metrics.rows})`;
+      }
+
+      // Xây dựng danh sách tên sản phẩm cho toàn bộ các tem cần in
+      let allProductLabels = [];
+      if (labelConfig.mixedMode && Array.isArray(labelConfig.mixedItems) && labelConfig.mixedItems.length) {
+        labelConfig.mixedItems.forEach(item => {
+          const qty = Math.max(1, Number(item.count) || 1);
+          for (let i = 0; i < qty; i++) {
+            allProductLabels.push(item.name || labelConfig.productName || 'BÌNH MT5');
+          }
+        });
+      } else {
+        const total = metrics.perPage * Math.max(1, Number(labelConfig.sheetCount) || 1);
+        for (let i = 0; i < total; i++) {
+          allProductLabels.push(labelConfig.productName || 'BÌNH MT5');
+        }
+      }
+
+      // Render 2 con tem cạnh nhau (hoặc 1 con tem lớn nếu rộng > 110mm) để soi rõ chi tiết & vị trí đóng dấu tự nhiên
+      if (zoomContainer) {
+        const p1 = allProductLabels[0] || 'BÌNH MT5';
+        const p2 = allProductLabels[1] || p1;
+        if (metrics.w > 110) {
+          zoomContainer.innerHTML = `
+            <div class="label-zoom-card-wrap" style="width:${metrics.w}mm;height:${metrics.h}mm;">
+              ${buildSingleLabelCardHtml(p1, 0, metrics)}
+            </div>
+          `;
+        } else {
+          zoomContainer.innerHTML = `
+            <div class="label-zoom-card-wrap" style="width:${metrics.w}mm;height:${metrics.h}mm;">
+              ${buildSingleLabelCardHtml(p1, 0, metrics)}
+            </div>
+            <div class="label-zoom-card-wrap" style="width:${metrics.w}mm;height:${metrics.h}mm;">
+              ${buildSingleLabelCardHtml(p2, 1, metrics)}
+            </div>
+          `;
+        }
+      }
+
+      // Chia thành các tờ A4 theo đúng kích thước mm thực tế
+      const totalSheets = Math.max(1, Math.ceil(allProductLabels.length / metrics.perPage));
+      const gridStyle = `grid-template-columns:repeat(${metrics.cols}, ${metrics.w}mm);grid-auto-rows:${metrics.h}mm;gap:${metrics.gap}mm;`;
+      let pagesHtml = '';
+      for (let p = 0; p < totalSheets; p++) {
+        const start = p * metrics.perPage;
+        const slice = allProductLabels.slice(start, start + metrics.perPage);
+        let cardsHtml = '';
+        for (let i = 0; i < slice.length; i++) {
+          cardsHtml += buildSingleLabelCardHtml(slice[i], start + i, metrics);
+        }
+        pagesHtml += `
+          <div class="label-a4-scale-wrapper">
+            <div class="label-a4-page">
+              <div class="label-a4-grid" style="${gridStyle}">
+                ${cardsHtml}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      container.innerHTML = pagesHtml;
+
+      const badge = document.getElementById('labelSheetSummaryBadge');
+      if (badge) badge.textContent = `${allProductLabels.length} tem • ${totalSheets} trang A4`;
+
+      requestAnimationFrame(() => updateLabelA4Scale());
+    }
+
+    function toggleLabelA4Zoom() {
+      labelPreviewZoomMode = (labelPreviewZoomMode === 'fit') ? '100' : 'fit';
+      const txt = document.getElementById('labelZoomModeText');
+      if (txt) txt.textContent = (labelPreviewZoomMode === 'fit') ? 'Vừa khung' : '100% A4';
+      updateLabelA4Scale();
+    }
+
+    function updateLabelA4Scale() {
+      const metrics = computeA4GridMetrics(labelConfig.labelWidthMm, labelConfig.labelHeightMm);
+      const pxPerMm = 3.7795275591;
+
+      // 1. Tự căn tỷ lệ khung soi cận cảnh (2 tem cạnh nhau, hoặc 1 tem nếu tem bảng lớn > 110mm)
+      const zoomStage = document.getElementById('labelZoomStage');
+      const zoomPair = document.getElementById('labelSingleZoomContainer');
+      if (zoomStage && zoomPair && zoomStage.clientWidth > 120) {
+        const countShown = metrics.w > 110 ? 1 : 2;
+        const pairBaseW = metrics.w * pxPerMm * countShown + (countShown === 2 ? 14 : 0);
+        const baseH = metrics.h * pxPerMm;
+        const maxAvailW = Math.max(220, zoomStage.clientWidth - 24);
+        const zScale = Math.min(1.45, Math.max(0.45, maxAvailW / pairBaseW));
+        zoomPair.style.transform = `scale(${zScale})`;
+        zoomStage.style.minHeight = `${Math.ceil(baseH * zScale) + 32}px`;
+      }
+
+      // 2. Tự căn tỷ lệ các tờ A4 bộ tem
+      const wrappers = document.querySelectorAll('.label-a4-scale-wrapper');
+      if (!wrappers.length) return;
+
+      const a4WidthPx = 794;
+      const a4HeightPx = 1123;
+      const viewportEl = document.getElementById('labelLiveViewport');
+
+      if (labelPreviewZoomMode === '100' && window.innerWidth >= 820) {
+        resetLabelA4ScaleForPrint();
+        return;
+      }
+
+      let containerWidth = window.innerWidth;
+      if (viewportEl && viewportEl.clientWidth > 180) {
+        containerWidth = viewportEl.clientWidth;
+      }
+
+      const availableW = Math.max(250, containerWidth - 28);
+      const scale = Math.min(1.15, Math.max(0.32, availableW / a4WidthPx));
+
+      if (Math.abs(scale - 1) > 0.008) {
+        const scaledW = Math.ceil(a4WidthPx * scale);
+        const scaledH = Math.ceil(a4HeightPx * scale);
+        wrappers.forEach(w => {
+          const page = w.querySelector('.label-a4-page');
+          if (page) {
+            page.style.transformOrigin = 'top center';
+            page.style.transform = `scale(${scale})`;
+            w.style.width = `${scaledW}px`;
+            w.style.height = `${scaledH}px`;
+          }
+        });
+      } else {
+        resetLabelA4ScaleForPrint();
+      }
+    }
+
+    function resetLabelA4ScaleForPrint() {
+      const wrappers = document.querySelectorAll('.label-a4-scale-wrapper');
+      wrappers.forEach(w => {
+        const page = w.querySelector('.label-a4-page');
+        if (page) {
+          page.style.transform = '';
+          page.style.transformOrigin = '';
+        }
+        w.style.width = '';
+        w.style.height = '';
+      });
+    }
+
+    function handlePrintLabels() {
+      if (document.getElementById('sectionLabels')?.classList.contains('hidden')) {
+        switchTab('labels');
+      }
+      renderLabelsPreview();
+      resetLabelA4ScaleForPrint();
+      setTimeout(() => {
+        window.print();
+        setTimeout(() => updateLabelA4Scale(), 300);
+      }, 220);
     }
   </script>
 </body>
