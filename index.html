@@ -741,7 +741,7 @@
       z-index: 2;
     }
 
-    /* PRODUCT NAME HIGHLIGHT CARD (NỔI BẬT CỰC RÕ NÉT, CHỮ TO ĐẬM CHUẨN BLACK) */
+    /* PRODUCT NAME HIGHLIGHT CARD (NỔI BẬT CỰC RÕ NÉT, CHỮ TO ĐẬM & TỰ XUỐNG DÒNG THÔNG MINH CÂN ĐỐI) */
     .sw-product-box {
       background: linear-gradient(95deg, #EEF2F7 0%, #F8FAFC 68%, rgba(255, 255, 255, 0.85) 100%);
       border: 0.85px solid #CBD5E1;
@@ -750,31 +750,56 @@
       padding: 2.5px 7px;
       margin-bottom: 2.5px;
       box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+      flex-shrink: 1;
+    }
+    .sw-product-box.sw-prod-box-multi {
+      padding: 2px 6.5px;
+      margin-bottom: 2px;
     }
     .sw-field-kicker {
       font-family: 'Be Vietnam Pro', 'Plus Jakarta Sans', sans-serif;
-      font-size: 5.6pt;
+      font-size: 5.2pt;
       font-weight: 800;
       color: #334155;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.03em;
       line-height: 1.05;
       margin-bottom: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sw-field-kicker-sep {
+      color: #D62828;
+      font-weight: 900;
+      margin: 0 1px;
+    }
+    .sw-field-kicker-en {
+      font-weight: 700;
+      font-style: italic;
+      color: #64748B;
+      letter-spacing: 0.02em;
     }
     .sw-product-value {
       font-family: 'Be Vietnam Pro', 'Plus Jakarta Sans', sans-serif;
       font-size: 14.5pt;
       font-weight: 900;
       color: #020617;
-      letter-spacing: 0.01em;
+      letter-spacing: 0.005em;
       line-height: 1.08;
       text-transform: uppercase;
-      white-space: nowrap;
+      white-space: normal;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      text-wrap: balance;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
       overflow: hidden;
-      text-overflow: ellipsis;
     }
-    .sw-product-value.sw-prod-long { font-size: 12.2pt; }
-    .sw-product-value.sw-prod-xlong { font-size: 10.4pt; }
+    .sw-product-value.sw-prod-med { font-size: 11.4pt; line-height: 1.08; }
+    .sw-product-value.sw-prod-long { font-size: 9.4pt; line-height: 1.07; }
+    .sw-product-value.sw-prod-xlong { font-size: 8pt; line-height: 1.06; -webkit-line-clamp: 3; }
 
     /* DATE SPEC ROWS (NGÀY KIỂM TRA & NGÀY KIỂM TRA TỚI TO ĐẬM CỰC NỔI BẬT DƯỚI LỚP DẤU ĐỎ) */
     .sw-date-rows {
@@ -1006,10 +1031,11 @@
     .sw-label-card.sw-mini .sw-title-en { font-size: 4pt; }
     .sw-label-card.sw-mini .sw-label-body { padding: 2px 3px 2px 5px; gap: 3px; }
     .sw-label-card.sw-mini .sw-product-box { padding: 1px 3.5px; margin-bottom: 1.5px; border-left-width: 2.2px; }
-    .sw-label-card.sw-mini .sw-field-kicker { display: block; font-size: 4pt; letter-spacing: 0.03em; margin-bottom: 0; line-height: 1; }
+    .sw-label-card.sw-mini .sw-field-kicker { display: block; font-size: 3.8pt; letter-spacing: 0.02em; margin-bottom: 0.5px; line-height: 1; }
     .sw-label-card.sw-mini .sw-product-value { font-size: 8.6pt; line-height: 1.05; }
-    .sw-label-card.sw-mini .sw-product-value.sw-prod-long { font-size: 7.4pt; }
-    .sw-label-card.sw-mini .sw-product-value.sw-prod-xlong { font-size: 6.4pt; }
+    .sw-label-card.sw-mini .sw-product-value.sw-prod-med { font-size: 6.9pt; line-height: 1.05; }
+    .sw-label-card.sw-mini .sw-product-value.sw-prod-long { font-size: 5.8pt; line-height: 1.04; }
+    .sw-label-card.sw-mini .sw-product-value.sw-prod-xlong { font-size: 5pt; line-height: 1.03; -webkit-line-clamp: 3; }
     .sw-label-card.sw-mini .sw-date-rows { gap: 1.5px; }
     .sw-label-card.sw-mini .sw-date-row { padding: 1px 2.5px; gap: 2.5px; }
     .sw-label-card.sw-mini .sw-date-label-vi { font-size: 4pt; }
@@ -1027,10 +1053,11 @@
     .sw-label-card.sw-compact .sw-title-en { font-size: 5.4pt; }
     .sw-label-card.sw-compact .sw-label-body { padding: 3px 4px 3px 6.5px; gap: 4px; }
     .sw-label-card.sw-compact .sw-product-box { padding: 2px 5px; margin-bottom: 2px; }
-    .sw-label-card.sw-compact .sw-field-kicker { font-size: 4.8pt; }
+    .sw-label-card.sw-compact .sw-field-kicker { font-size: 4.5pt; }
     .sw-label-card.sw-compact .sw-product-value { font-size: 11.4pt; }
-    .sw-label-card.sw-compact .sw-product-value.sw-prod-long { font-size: 9.8pt; }
-    .sw-label-card.sw-compact .sw-product-value.sw-prod-xlong { font-size: 8.4pt; }
+    .sw-label-card.sw-compact .sw-product-value.sw-prod-med { font-size: 9.2pt; }
+    .sw-label-card.sw-compact .sw-product-value.sw-prod-long { font-size: 7.8pt; }
+    .sw-label-card.sw-compact .sw-product-value.sw-prod-xlong { font-size: 6.6pt; -webkit-line-clamp: 3; }
     .sw-label-card.sw-compact .sw-date-row { padding: 1.5px 3px 1.5px 4px; gap: 3px; }
     .sw-label-card.sw-compact .sw-date-label-vi { font-size: 5.1pt; }
     .sw-label-card.sw-compact .sw-date-label-en { font-size: 3.5pt; }
@@ -1047,10 +1074,11 @@
     .sw-label-card.sw-large .sw-title-en { font-size: 7.2pt; }
     .sw-label-card.sw-large .sw-label-body { padding: 5.5px 7px 5.5px 10px; gap: 7px; }
     .sw-label-card.sw-large .sw-product-box { padding: 3.5px 8px; margin-bottom: 3.5px; }
-    .sw-label-card.sw-large .sw-field-kicker { font-size: 6.4pt; }
+    .sw-label-card.sw-large .sw-field-kicker { font-size: 6pt; }
     .sw-label-card.sw-large .sw-product-value { font-size: 16.5pt; }
-    .sw-label-card.sw-large .sw-product-value.sw-prod-long { font-size: 14pt; }
-    .sw-label-card.sw-large .sw-product-value.sw-prod-xlong { font-size: 12pt; }
+    .sw-label-card.sw-large .sw-product-value.sw-prod-med { font-size: 13.4pt; }
+    .sw-label-card.sw-large .sw-product-value.sw-prod-long { font-size: 11.2pt; }
+    .sw-label-card.sw-large .sw-product-value.sw-prod-xlong { font-size: 9.6pt; -webkit-line-clamp: 3; }
     .sw-label-card.sw-large .sw-date-rows { gap: 4px; }
     .sw-label-card.sw-large .sw-date-row { padding: 3.5px 6px; }
     .sw-label-card.sw-large .sw-date-label-vi { font-size: 7.3pt; }
@@ -1068,10 +1096,11 @@
     .sw-label-card.sw-xlarge .sw-title-en { font-size: 8.5pt; }
     .sw-label-card.sw-xlarge .sw-label-body { padding: 7.5px 10px 7.5px 14px; gap: 10px; }
     .sw-label-card.sw-xlarge .sw-product-box { padding: 5px 10px; margin-bottom: 5.5px; border-left-width: 4.5px; }
-    .sw-label-card.sw-xlarge .sw-field-kicker { font-size: 7.5pt; }
+    .sw-label-card.sw-xlarge .sw-field-kicker { font-size: 7.2pt; }
     .sw-label-card.sw-xlarge .sw-product-value { font-size: 20.5pt; }
-    .sw-label-card.sw-xlarge .sw-product-value.sw-prod-long { font-size: 17.5pt; }
-    .sw-label-card.sw-xlarge .sw-product-value.sw-prod-xlong { font-size: 14.5pt; }
+    .sw-label-card.sw-xlarge .sw-product-value.sw-prod-med { font-size: 16.5pt; }
+    .sw-label-card.sw-xlarge .sw-product-value.sw-prod-long { font-size: 13.8pt; }
+    .sw-label-card.sw-xlarge .sw-product-value.sw-prod-xlong { font-size: 11.6pt; -webkit-line-clamp: 3; }
     .sw-label-card.sw-xlarge .sw-date-rows { gap: 6px; }
     .sw-label-card.sw-xlarge .sw-date-row { padding: 5px 8px; }
     .sw-label-card.sw-xlarge .sw-date-label-vi { font-size: 8.6pt; }
@@ -2534,14 +2563,20 @@
                   <p class="text-[10.5px] text-slate-500">Tổng số tem sẽ tự xếp đều vào các tờ A4 theo bố cục lưới bạn chọn.</p>
                 </div>
 
-                <!-- Ngày kiểm tra & Ngày kiểm tra tới -->
+                <!-- Ngày kiểm tra & Ngày kiểm tra tới (Hỗ trợ gõ tay trực tiếp HOẶC chọn từ lịch) -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                   <div>
                     <label class="erp-label">
                       <i class="fa-solid fa-calendar-check text-[#D62828]"></i>
                       <span>Ngày kiểm tra / SX</span>
                     </label>
-                    <input type="date" id="labelInspectDate" oninput="onInspectDateChanged()" class="erp-input font-bold tabular-nums">
+                    <div class="relative flex items-center">
+                      <input type="text" id="labelInspectDate" oninput="onInspectDateChanged()" placeholder="dd/mm/yyyy (VD: 05/12/2026)" autocomplete="off" class="erp-input pr-9 font-bold tabular-nums">
+                      <input type="date" id="labelInspectDatePicker" onchange="onInspectDatePickerPicked()" tabindex="-1" class="sr-only">
+                      <button type="button" onclick="openNativeDatePicker('labelInspectDatePicker', labelConfig.inspectDate)" title="Chọn ngày từ lịch" class="absolute right-1.5 w-7 h-7 rounded-lg hover:bg-red-50 text-slate-500 hover:text-[#D62828] flex items-center justify-center transition">
+                        <i class="fa-regular fa-calendar-days text-xs"></i>
+                      </button>
+                    </div>
                   </div>
                   <div>
                     <div class="flex items-center justify-between mb-1.5">
@@ -2554,7 +2589,13 @@
                         <span>Hiện</span>
                       </label>
                     </div>
-                    <input type="date" id="labelNextDate" oninput="updateLabelFromInputs()" class="erp-input font-bold text-[#D62828] tabular-nums">
+                    <div class="relative flex items-center">
+                      <input type="text" id="labelNextDate" oninput="updateLabelFromInputs()" placeholder="dd/mm/yyyy (VD: 05/06/2027)" autocomplete="off" class="erp-input pr-9 font-bold text-[#D62828] tabular-nums">
+                      <input type="date" id="labelNextDatePicker" onchange="onNextDatePickerPicked()" tabindex="-1" class="sr-only">
+                      <button type="button" onclick="openNativeDatePicker('labelNextDatePicker', labelConfig.nextDate)" title="Chọn ngày từ lịch" class="absolute right-1.5 w-7 h-7 rounded-lg hover:bg-red-50 text-slate-500 hover:text-[#D62828] flex items-center justify-center transition">
+                        <i class="fa-regular fa-calendar-days text-xs"></i>
+                      </button>
+                    </div>
                   </div>
                 </div>
 
@@ -6701,13 +6742,19 @@
       } catch (e) {}
     }
 
+    let labelLocalSaveTimer = null;
+
     function saveLabelConfig(skipServerSync = false) {
-      try {
-        localStorage.setItem(STORAGE_KEY_LABELS, JSON.stringify(labelConfig));
-      } catch (e) {}
       if (typeof masterData !== 'undefined' && masterData) {
         masterData.labelConfig = labelConfig;
       }
+      // Trì hoãn nhẹ ghi localStorage (260ms) để không gây khựng khi đang gõ phím hoặc kéo thanh trượt
+      if (labelLocalSaveTimer) clearTimeout(labelLocalSaveTimer);
+      labelLocalSaveTimer = setTimeout(() => {
+        try {
+          localStorage.setItem(STORAGE_KEY_LABELS, JSON.stringify(labelConfig));
+        } catch (e) {}
+      }, 260);
       if (!skipServerSync) {
         scheduleSyncLabelConfigToServer();
       }
@@ -6719,7 +6766,7 @@
       if (labelServerSyncTimer) clearTimeout(labelServerSyncTimer);
       labelServerSyncTimer = setTimeout(() => {
         saveLabelConfigToServerNow(false);
-      }, 650);
+      }, 1100);
     }
 
     async function saveLabelConfigToServerNow(showFeedback = false) {
@@ -6781,10 +6828,93 @@
       }
     }
 
+    // Cache chuyển đổi ảnh DataURL dung lượng lớn sang Blob URL siêu nhẹ (~55 bytes) giúp render 27-270 tem mượt 60fps không bao giờ delay
+    const fastBlobUrlCache = new Map();
+    function getFastBlobUrl(srcUrl) {
+      if (!srcUrl || typeof srcUrl !== 'string' || !srcUrl.startsWith('data:image/')) return srcUrl || '';
+      if (fastBlobUrlCache.has(srcUrl)) return fastBlobUrlCache.get(srcUrl);
+      try {
+        const commaIdx = srcUrl.indexOf(',');
+        if (commaIdx === -1) return srcUrl;
+        const header = srcUrl.slice(0, commaIdx);
+        const mimeMatch = header.match(/data:([^;]+);base64/i);
+        if (!mimeMatch) return srcUrl;
+        const mime = mimeMatch[1];
+        const binStr = atob(srcUrl.slice(commaIdx + 1));
+        const len = binStr.length;
+        const bytes = new Uint8Array(len);
+        for (let i = 0; i < len; i++) bytes[i] = binStr.charCodeAt(i);
+        const blobUrl = URL.createObjectURL(new Blob([bytes], { type: mime }));
+        fastBlobUrlCache.set(srcUrl, blobUrl);
+        return blobUrl;
+      } catch (e) {
+        return srcUrl;
+      }
+    }
+
     function formatIsoToVNDate(isoStr) {
-      if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return isoStr || '--/--/----';
-      const [y, m, d] = isoStr.split('-');
-      return `${d}/${m}/${y}`;
+      const clean = String(isoStr || '').trim();
+      if (!clean) return '--/--/----';
+      if (/^\d{4}-\d{2}-\d{2}$/.test(clean)) {
+        const [y, m, d] = clean.split('-');
+        return `${d}/${m}/${y}`;
+      }
+      return clean;
+    }
+
+    function parseFlexibleDateToIso(rawStr) {
+      const s = String(rawStr || '').trim();
+      if (!s) return '';
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+      // Hỗ trợ dd/mm/yyyy, dd-mm-yyyy, dd.mm.yyyy, d/m/yy
+      const m = s.match(/^(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{2,4})$/);
+      if (m) {
+        const day = parseInt(m[1], 10);
+        const month = parseInt(m[2], 10);
+        let year = parseInt(m[3], 10);
+        if (year < 100) year += 2000;
+        if (month >= 1 && month <= 12 && day >= 1 && day <= 31 && year >= 1990 && year <= 2100) {
+          const pad = n => String(n).padStart(2, '0');
+          return `${year}-${pad(month)}-${pad(day)}`;
+        }
+      }
+      return '';
+    }
+
+    function openNativeDatePicker(pickerId, currentDateVal) {
+      const picker = document.getElementById(pickerId);
+      if (!picker) return;
+      const iso = parseFlexibleDateToIso(currentDateVal);
+      if (iso) picker.value = iso;
+      try {
+        if (typeof picker.showPicker === 'function') {
+          picker.showPicker();
+        } else {
+          picker.focus();
+          picker.click();
+        }
+      } catch (e) {
+        picker.focus();
+        picker.click();
+      }
+    }
+
+    function onInspectDatePickerPicked() {
+      const picker = document.getElementById('labelInspectDatePicker');
+      const textEl = document.getElementById('labelInspectDate');
+      if (!picker || !picker.value) return;
+      const formatted = formatIsoToVNDate(picker.value);
+      if (textEl) textEl.value = formatted;
+      onInspectDateChanged();
+    }
+
+    function onNextDatePickerPicked() {
+      const picker = document.getElementById('labelNextDatePicker');
+      const textEl = document.getElementById('labelNextDate');
+      if (!picker || !picker.value) return;
+      const formatted = formatIsoToVNDate(picker.value);
+      if (textEl) textEl.value = formatted;
+      updateLabelFromInputs();
     }
 
     function addMonthsToIso(isoStr, months) {
@@ -6936,8 +7066,12 @@
 
       setVal('labelProductName', labelConfig.productName);
       setChk('labelMixedMode', labelConfig.mixedMode);
-      setVal('labelInspectDate', labelConfig.inspectDate);
-      setVal('labelNextDate', labelConfig.nextDate);
+      setVal('labelInspectDate', formatIsoToVNDate(labelConfig.inspectDate));
+      setVal('labelNextDate', formatIsoToVNDate(labelConfig.nextDate));
+      const inspIso = parseFlexibleDateToIso(labelConfig.inspectDate);
+      const nextIso = parseFlexibleDateToIso(labelConfig.nextDate);
+      if (inspIso) setVal('labelInspectDatePicker', inspIso);
+      if (nextIso) setVal('labelNextDatePicker', nextIso);
       setChk('labelShowNextDate', labelConfig.showNextDate);
       setVal('labelTitleVi', labelConfig.titleVi);
       setVal('labelTitleEn', labelConfig.titleEn);
@@ -7058,7 +7192,7 @@
       const presetEl = document.getElementById('labelSizePreset');
       if (presetEl) presetEl.value = labelConfig.sizePreset;
       saveLabelConfig();
-      renderLabelsPreview();
+      scheduleRenderLabelsPreview();
     }
 
     function setLabelVisualStyle(styleName) {
@@ -7079,25 +7213,37 @@
     function onInspectDateChanged() {
       const inspEl = document.getElementById('labelInspectDate');
       if (!inspEl) return;
-      labelConfig.inspectDate = inspEl.value;
-      if (labelConfig.inspectDate && labelConfig.cycleMonths) {
-        const nextIso = addMonthsToIso(labelConfig.inspectDate, labelConfig.cycleMonths);
-        labelConfig.nextDate = nextIso;
-        const nextEl = document.getElementById('labelNextDate');
-        if (nextEl) nextEl.value = nextIso;
+      const rawVal = inspEl.value;
+      const parsedIso = parseFlexibleDateToIso(rawVal);
+      labelConfig.inspectDate = parsedIso || rawVal;
+      if (parsedIso) {
+        const pickerEl = document.getElementById('labelInspectDatePicker');
+        if (pickerEl) pickerEl.value = parsedIso;
+        if (labelConfig.cycleMonths) {
+          const nextIso = addMonthsToIso(parsedIso, labelConfig.cycleMonths);
+          labelConfig.nextDate = nextIso;
+          const nextEl = document.getElementById('labelNextDate');
+          if (nextEl) nextEl.value = formatIsoToVNDate(nextIso);
+          const nextPickerEl = document.getElementById('labelNextDatePicker');
+          if (nextPickerEl) nextPickerEl.value = nextIso;
+        }
       }
       saveLabelConfig();
-      renderLabelsPreview();
+      scheduleRenderLabelsPreview();
     }
 
     function applyLabelCycleMonths(months) {
       labelConfig.cycleMonths = months;
       const inspEl = document.getElementById('labelInspectDate');
-      const baseIso = (inspEl && inspEl.value) ? inspEl.value : getDefaultLabelDates().inspectIso;
+      const parsedIso = parseFlexibleDateToIso((inspEl && inspEl.value) ? inspEl.value : labelConfig.inspectDate);
+      const baseIso = parsedIso || getDefaultLabelDates().inspectIso;
       labelConfig.inspectDate = baseIso;
       labelConfig.nextDate = addMonthsToIso(baseIso, months);
+      if (inspEl && !inspEl.value.trim()) inspEl.value = formatIsoToVNDate(baseIso);
       const nextEl = document.getElementById('labelNextDate');
-      if (nextEl) nextEl.value = labelConfig.nextDate;
+      if (nextEl) nextEl.value = formatIsoToVNDate(labelConfig.nextDate);
+      const nextPickerEl = document.getElementById('labelNextDatePicker');
+      if (nextPickerEl) nextPickerEl.value = labelConfig.nextDate;
       updateLabelCycleButtonsUI();
       saveLabelConfig();
       renderLabelsPreview();
@@ -7148,7 +7294,7 @@
         labelConfig.mixedItems[idx].name = val;
       }
       saveLabelConfig();
-      renderLabelsPreview();
+      scheduleRenderLabelsPreview();
     }
 
     function removeMixedLabelRow(idx) {
@@ -7179,7 +7325,7 @@
       img.crossOrigin = 'anonymous';
       img.onload = function() {
         try {
-          const maxDim = 900;
+          const maxDim = 560;
           const scale = Math.min(1, maxDim / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
           const w = Math.max(1, Math.round((img.naturalWidth || 1) * scale));
           const h = Math.max(1, Math.round((img.naturalHeight || 1) * scale));
@@ -7308,8 +7454,15 @@
       const chk = (id, fb) => { const el = document.getElementById(id); return el ? el.checked : fb; };
 
       labelConfig.productName = val('labelProductName', 'BÌNH MT5');
-      labelConfig.inspectDate = val('labelInspectDate', labelConfig.inspectDate);
-      labelConfig.nextDate = val('labelNextDate', labelConfig.nextDate);
+      const rawInsp = val('labelInspectDate', labelConfig.inspectDate);
+      const rawNext = val('labelNextDate', labelConfig.nextDate);
+      labelConfig.inspectDate = parseFlexibleDateToIso(rawInsp) || rawInsp;
+      labelConfig.nextDate = parseFlexibleDateToIso(rawNext) || rawNext;
+      const nextIso = parseFlexibleDateToIso(rawNext);
+      if (nextIso) {
+        const nextPicker = document.getElementById('labelNextDatePicker');
+        if (nextPicker) nextPicker.value = nextIso;
+      }
       labelConfig.showNextDate = chk('labelShowNextDate', true);
       labelConfig.titleVi = val('labelTitleVi', 'TEM KIỂM TRA');
       labelConfig.titleEn = val('labelTitleEn', 'sanway.vn');
@@ -7333,7 +7486,7 @@
 
       updateLabelControlVisibility();
       saveLabelConfig();
-      renderLabelsPreview();
+      scheduleRenderLabelsPreview();
     }
 
     function resetLabelConfigToDefault() {
@@ -7384,9 +7537,22 @@
       `;
     }
 
+    function getProductNameScaleMeta(name, wMm) {
+      const clean = String(name || 'BÌNH MT5').trim();
+      const len = clean.length;
+      // Quy đổi độ dài tương đối theo bề rộng tem để tự co chữ & xuống dòng cân đối trên mọi cỡ tem
+      const widthFactor = Math.max(0.68, Math.min(1.5, (Number(wMm) || 85) / 85));
+      const effectiveLen = len / widthFactor;
+      if (effectiveLen > 36) return { valClass: 'sw-prod-xlong', boxClass: 'sw-prod-box-multi' };
+      if (effectiveLen > 22) return { valClass: 'sw-prod-long', boxClass: 'sw-prod-box-multi' };
+      if (effectiveLen > 12) return { valClass: 'sw-prod-med', boxClass: 'sw-prod-box-multi' };
+      return { valClass: '', boxClass: '' };
+    }
+
     function buildSingleLabelCardHtml(productName, labelIndex, metrics) {
       const cfg = labelConfig;
-      const logoOfficial = getActiveAsset('logo_official') || getActiveAsset('logo_horizontal');
+      const logoOfficialRaw = getActiveAsset('logo_official') || getActiveAsset('logo_horizontal');
+      const logoOfficial = getFastBlobUrl(logoOfficialRaw);
       const sysStamp = getActiveAsset('stamp');
 
       const wmOpacity = ((cfg.watermarkOpacity || 10) / 100).toFixed(3);
@@ -7412,23 +7578,26 @@
           `;
         } else if (cfg.stampSource === 'company_crop' && sysStamp) {
           const resolved = resolveStampImageForOverlay(sysStamp);
+          const fastSrc = getFastBlobUrl(resolved.src);
           stampOverlayHtml = `
             <div class="sw-stamp-overlay ${resolved.ready ? '' : 'sw-stamp-pending'}" style="${stylePos}">
-              <img src="${resolved.src}" alt="Con dấu" class="sw-stamp-img-cropped">
+              <img src="${fastSrc}" alt="Con dấu" class="sw-stamp-img-cropped">
             </div>
           `;
         } else if (cfg.stampSource === 'company_full' && sysStamp) {
           const resolved = resolveStampImageForOverlay(sysStamp);
+          const fastSrc = getFastBlobUrl(resolved.src);
           stampOverlayHtml = `
             <div class="sw-stamp-overlay ${resolved.ready ? '' : 'sw-stamp-pending'}" style="width:${(d * 1.32).toFixed(2)}mm;height:${d}mm;left:${placement.leftMm}mm;top:${placement.topMm}mm;opacity:${stampOpacity};transform:rotate(${placement.rotateDeg}deg);">
-              <img src="${resolved.src}" alt="Con dấu" class="sw-stamp-img-full">
+              <img src="${fastSrc}" alt="Con dấu" class="sw-stamp-img-full">
             </div>
           `;
         } else if (cfg.stampSource === 'custom_upload' && cfg.customStampDataUrl) {
           const resolved = resolveStampImageForOverlay(cfg.customStampDataUrl);
+          const fastSrc = getFastBlobUrl(resolved.src);
           stampOverlayHtml = `
             <div class="sw-stamp-overlay ${resolved.ready ? '' : 'sw-stamp-pending'}" style="${stylePos}">
-              <img src="${resolved.src}" alt="Con dấu" class="sw-stamp-img-full">
+              <img src="${fastSrc}" alt="Con dấu" class="sw-stamp-img-full">
             </div>
           `;
         } else {
@@ -7443,7 +7612,7 @@
 
       const serialCode = `SW-${String(labelIndex + 1).padStart(3, '0')}`;
       const cleanProdName = (productName || 'BÌNH MT5').trim();
-      const prodLenClass = cleanProdName.length > 22 ? 'sw-prod-xlong' : (cleanProdName.length > 14 ? 'sw-prod-long' : '');
+      const prodScale = getProductNameScaleMeta(cleanProdName, metrics.w);
 
       return `
         <div class="sw-label-card ${styleClass} ${cutClass} ${sizeClass}">
@@ -7465,9 +7634,9 @@
           <!-- BODY 2 CỘT: TRÁI THÔNG SỐ SẢN PHẨM & NGÀY KIỂM TRA NỔI BẬT | PHẢI SHOWCASE LOGO VUÔNG SANWAY NỔI -->
           <div class="sw-label-body">
             <div class="sw-info-col">
-              <div class="sw-product-box">
-                <div class="sw-field-kicker">TÊN THIẾT BỊ:</div>
-                <div class="sw-product-value ${prodLenClass}">${escapeHtml(cleanProdName)}</div>
+              <div class="sw-product-box ${prodScale.boxClass}">
+                <div class="sw-field-kicker">TÊN THIẾT BỊ <span class="sw-field-kicker-sep">/</span> <span class="sw-field-kicker-en">DEVICE NAME</span></div>
+                <div class="sw-product-value ${prodScale.valClass}">${escapeHtml(cleanProdName)}</div>
               </div>
 
               <div class="sw-date-rows">
@@ -7520,7 +7689,24 @@
       `;
     }
 
-    function renderLabelsPreview() {
+    let labelZoomRafId = null;
+    let labelSheetDebounceTimer = null;
+
+    // Cập nhật tức thì 2 tem soi cận cảnh (60fps) + gộp nhẹ bản in toàn tờ A4 (90ms) để gõ chữ/kéo thanh trượt cực mượt không bao giờ lag
+    function scheduleRenderLabelsPreview() {
+      if (labelZoomRafId) cancelAnimationFrame(labelZoomRafId);
+      labelZoomRafId = requestAnimationFrame(() => {
+        labelZoomRafId = null;
+        renderLabelsPreview(true);
+      });
+      if (labelSheetDebounceTimer) clearTimeout(labelSheetDebounceTimer);
+      labelSheetDebounceTimer = setTimeout(() => {
+        labelSheetDebounceTimer = null;
+        renderLabelsPreview(false);
+      }, 90);
+    }
+
+    function renderLabelsPreview(zoomOnly = false) {
       const container = document.getElementById('labelPagesContainer');
       const zoomContainer = document.getElementById('labelSingleZoomContainer');
       if (!container) return;
@@ -7569,6 +7755,11 @@
         }
       }
 
+      if (zoomOnly) {
+        updateLabelZoomScaleOnly(metrics);
+        return;
+      }
+
       // Chia thành các tờ A4 theo đúng kích thước mm thực tế
       const totalSheets = Math.max(1, Math.ceil(allProductLabels.length / metrics.perPage));
       const gridStyle = `grid-template-columns:repeat(${metrics.cols}, ${metrics.w}mm);grid-auto-rows:${metrics.h}mm;gap:${metrics.gap}mm;`;
@@ -7596,6 +7787,22 @@
       if (badge) badge.textContent = `${allProductLabels.length} tem • ${totalSheets} trang A4`;
 
       requestAnimationFrame(() => updateLabelA4Scale());
+    }
+
+    function updateLabelZoomScaleOnly(metrics) {
+      const m = metrics || computeA4GridMetrics(labelConfig.labelWidthMm, labelConfig.labelHeightMm);
+      const pxPerMm = 3.7795275591;
+      const zoomStage = document.getElementById('labelZoomStage');
+      const zoomPair = document.getElementById('labelSingleZoomContainer');
+      if (zoomStage && zoomPair && zoomStage.clientWidth > 120) {
+        const countShown = m.w > 110 ? 1 : 2;
+        const pairBaseW = m.w * pxPerMm * countShown + (countShown === 2 ? 14 : 0);
+        const baseH = m.h * pxPerMm;
+        const maxAvailW = Math.max(220, zoomStage.clientWidth - 24);
+        const zScale = Math.min(1.45, Math.max(0.45, maxAvailW / pairBaseW));
+        zoomPair.style.transform = `scale(${zScale})`;
+        zoomStage.style.minHeight = `${Math.ceil(baseH * zScale) + 32}px`;
+      }
     }
 
     function toggleLabelA4Zoom() {
