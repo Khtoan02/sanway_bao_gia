@@ -735,26 +735,32 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 4px;
       min-width: 0;
+      min-height: 0;
       padding-right: 2px;
       position: relative;
       z-index: 2;
     }
 
-    /* PRODUCT NAME HIGHLIGHT CARD (NỔI BẬT CỰC RÕ NÉT, CHỮ TO ĐẬM & TỰ XUỐNG DÒNG THÔNG MINH CÂN ĐỐI) */
+    /* PRODUCT NAME HIGHLIGHT CARD (LẤP ĐẦY KHOẢNG TRÊN CÂN ĐỐI, THOÁNG DÒNG & TỰ XUỐNG DÒNG TỰ NHIÊN) */
     .sw-product-box {
       background: linear-gradient(95deg, #EEF2F7 0%, #F8FAFC 68%, rgba(255, 255, 255, 0.85) 100%);
       border: 0.85px solid #CBD5E1;
       border-left: 3.6px solid #D62828;
       border-radius: 2px 5px 5px 2px;
-      padding: 2.5px 7px;
-      margin-bottom: 2.5px;
+      padding: 4px 8px;
+      margin-bottom: 0;
       box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
-      flex-shrink: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      flex: 1 1 auto;
+      min-height: 0;
     }
     .sw-product-box.sw-prod-box-multi {
-      padding: 2px 6.5px;
-      margin-bottom: 2px;
+      padding: 4px 8px;
+      margin-bottom: 0;
     }
     .sw-field-kicker {
       font-family: 'Be Vietnam Pro', 'Plus Jakarta Sans', sans-serif;
@@ -763,8 +769,8 @@
       color: #334155;
       text-transform: uppercase;
       letter-spacing: 0.03em;
-      line-height: 1.05;
-      margin-bottom: 1px;
+      line-height: 1.15;
+      margin-bottom: 3.5px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -772,7 +778,7 @@
     .sw-field-kicker-sep {
       color: #D62828;
       font-weight: 900;
-      margin: 0 1px;
+      margin: 0 1.5px;
     }
     .sw-field-kicker-en {
       font-weight: 700;
@@ -785,29 +791,28 @@
       font-size: 14.5pt;
       font-weight: 900;
       color: #020617;
-      letter-spacing: 0.005em;
-      line-height: 1.08;
+      letter-spacing: 0.008em;
+      line-height: 1.15;
       text-transform: uppercase;
       white-space: normal;
       word-break: break-word;
       overflow-wrap: anywhere;
-      text-wrap: balance;
+      text-wrap: wrap;
       display: -webkit-box;
       -webkit-box-orient: vertical;
       -webkit-line-clamp: 2;
       overflow: hidden;
     }
-    .sw-product-value.sw-prod-med { font-size: 11.4pt; line-height: 1.08; }
-    .sw-product-value.sw-prod-long { font-size: 9.4pt; line-height: 1.07; }
-    .sw-product-value.sw-prod-xlong { font-size: 8pt; line-height: 1.06; -webkit-line-clamp: 3; }
+    .sw-product-value.sw-prod-med { font-size: 11pt; line-height: 1.3; }
+    .sw-product-value.sw-prod-long { font-size: 9.2pt; line-height: 1.32; }
+    .sw-product-value.sw-prod-xlong { font-size: 7.8pt; line-height: 1.3; -webkit-line-clamp: 3; }
 
-    /* DATE SPEC ROWS (NGÀY KIỂM TRA & NGÀY KIỂM TRA TỚI TO ĐẬM CỰC NỔI BẬT DƯỚI LỚP DẤU ĐỎ) */
+    /* DATE SPEC ROWS (NEO CHẮC CHẮN ĐÁY KHUNG, CÂN ĐỐI VỚI CỘT LOGO PHẢI) */
     .sw-date-rows {
       display: flex;
       flex-direction: column;
       gap: 3px;
-      flex: 1;
-      justify-content: center;
+      flex: 0 0 auto;
     }
     .sw-date-row {
       display: flex;
@@ -1030,12 +1035,14 @@
     .sw-label-card.sw-mini .sw-title-vi { font-size: 4.6pt; letter-spacing: 0.05em; }
     .sw-label-card.sw-mini .sw-title-en { font-size: 4pt; }
     .sw-label-card.sw-mini .sw-label-body { padding: 2px 3px 2px 5px; gap: 3px; }
-    .sw-label-card.sw-mini .sw-product-box { padding: 1px 3.5px; margin-bottom: 1.5px; border-left-width: 2.2px; }
-    .sw-label-card.sw-mini .sw-field-kicker { display: block; font-size: 3.8pt; letter-spacing: 0.02em; margin-bottom: 0.5px; line-height: 1; }
-    .sw-label-card.sw-mini .sw-product-value { font-size: 8.6pt; line-height: 1.05; }
-    .sw-label-card.sw-mini .sw-product-value.sw-prod-med { font-size: 6.9pt; line-height: 1.05; }
-    .sw-label-card.sw-mini .sw-product-value.sw-prod-long { font-size: 5.8pt; line-height: 1.04; }
-    .sw-label-card.sw-mini .sw-product-value.sw-prod-xlong { font-size: 5pt; line-height: 1.03; -webkit-line-clamp: 3; }
+    .sw-label-card.sw-mini .sw-info-col { gap: 2.5px; }
+    .sw-label-card.sw-mini .sw-product-box { padding: 3px 5px; margin-bottom: 0; border-left-width: 2.2px; }
+    .sw-label-card.sw-mini .sw-product-box.sw-prod-box-multi { padding: 3px 5px; margin-bottom: 0; }
+    .sw-label-card.sw-mini .sw-field-kicker { display: block; font-size: 3.8pt; letter-spacing: 0.02em; margin-bottom: 2.5px; line-height: 1.1; }
+    .sw-label-card.sw-mini .sw-product-value { font-size: 8.8pt; line-height: 1.14; }
+    .sw-label-card.sw-mini .sw-product-value.sw-prod-med { font-size: 6.8pt; line-height: 1.3; }
+    .sw-label-card.sw-mini .sw-product-value.sw-prod-long { font-size: 5.8pt; line-height: 1.32; }
+    .sw-label-card.sw-mini .sw-product-value.sw-prod-xlong { font-size: 5.1pt; line-height: 1.3; -webkit-line-clamp: 3; }
     .sw-label-card.sw-mini .sw-date-rows { gap: 1.5px; }
     .sw-label-card.sw-mini .sw-date-row { padding: 1px 2.5px; gap: 2.5px; }
     .sw-label-card.sw-mini .sw-date-label-vi { font-size: 4pt; }
@@ -1052,12 +1059,13 @@
     .sw-label-card.sw-compact .sw-title-vi { font-size: 6.2pt; }
     .sw-label-card.sw-compact .sw-title-en { font-size: 5.4pt; }
     .sw-label-card.sw-compact .sw-label-body { padding: 3px 4px 3px 6.5px; gap: 4px; }
-    .sw-label-card.sw-compact .sw-product-box { padding: 2px 5px; margin-bottom: 2px; }
-    .sw-label-card.sw-compact .sw-field-kicker { font-size: 4.5pt; }
-    .sw-label-card.sw-compact .sw-product-value { font-size: 11.4pt; }
-    .sw-label-card.sw-compact .sw-product-value.sw-prod-med { font-size: 9.2pt; }
-    .sw-label-card.sw-compact .sw-product-value.sw-prod-long { font-size: 7.8pt; }
-    .sw-label-card.sw-compact .sw-product-value.sw-prod-xlong { font-size: 6.6pt; -webkit-line-clamp: 3; }
+    .sw-label-card.sw-compact .sw-info-col { gap: 3px; }
+    .sw-label-card.sw-compact .sw-product-box { padding: 3.5px 6px; margin-bottom: 0; }
+    .sw-label-card.sw-compact .sw-field-kicker { font-size: 4.5pt; margin-bottom: 3px; }
+    .sw-label-card.sw-compact .sw-product-value { font-size: 11.4pt; line-height: 1.14; }
+    .sw-label-card.sw-compact .sw-product-value.sw-prod-med { font-size: 9pt; line-height: 1.3; }
+    .sw-label-card.sw-compact .sw-product-value.sw-prod-long { font-size: 7.6pt; line-height: 1.32; }
+    .sw-label-card.sw-compact .sw-product-value.sw-prod-xlong { font-size: 6.5pt; line-height: 1.3; -webkit-line-clamp: 3; }
     .sw-label-card.sw-compact .sw-date-row { padding: 1.5px 3px 1.5px 4px; gap: 3px; }
     .sw-label-card.sw-compact .sw-date-label-vi { font-size: 5.1pt; }
     .sw-label-card.sw-compact .sw-date-label-en { font-size: 3.5pt; }
@@ -1073,12 +1081,13 @@
     .sw-label-card.sw-large .sw-title-vi { font-size: 8.6pt; }
     .sw-label-card.sw-large .sw-title-en { font-size: 7.2pt; }
     .sw-label-card.sw-large .sw-label-body { padding: 5.5px 7px 5.5px 10px; gap: 7px; }
-    .sw-label-card.sw-large .sw-product-box { padding: 3.5px 8px; margin-bottom: 3.5px; }
-    .sw-label-card.sw-large .sw-field-kicker { font-size: 6pt; }
-    .sw-label-card.sw-large .sw-product-value { font-size: 16.5pt; }
-    .sw-label-card.sw-large .sw-product-value.sw-prod-med { font-size: 13.4pt; }
-    .sw-label-card.sw-large .sw-product-value.sw-prod-long { font-size: 11.2pt; }
-    .sw-label-card.sw-large .sw-product-value.sw-prod-xlong { font-size: 9.6pt; -webkit-line-clamp: 3; }
+    .sw-label-card.sw-large .sw-info-col { gap: 5px; }
+    .sw-label-card.sw-large .sw-product-box { padding: 5px 9px; margin-bottom: 0; }
+    .sw-label-card.sw-large .sw-field-kicker { font-size: 6pt; margin-bottom: 4px; }
+    .sw-label-card.sw-large .sw-product-value { font-size: 16.5pt; line-height: 1.14; }
+    .sw-label-card.sw-large .sw-product-value.sw-prod-med { font-size: 13pt; line-height: 1.3; }
+    .sw-label-card.sw-large .sw-product-value.sw-prod-long { font-size: 10.8pt; line-height: 1.32; }
+    .sw-label-card.sw-large .sw-product-value.sw-prod-xlong { font-size: 9.2pt; line-height: 1.3; -webkit-line-clamp: 3; }
     .sw-label-card.sw-large .sw-date-rows { gap: 4px; }
     .sw-label-card.sw-large .sw-date-row { padding: 3.5px 6px; }
     .sw-label-card.sw-large .sw-date-label-vi { font-size: 7.3pt; }
@@ -1095,12 +1104,13 @@
     .sw-label-card.sw-xlarge .sw-title-vi { font-size: 10.5pt; letter-spacing: 0.12em; }
     .sw-label-card.sw-xlarge .sw-title-en { font-size: 8.5pt; }
     .sw-label-card.sw-xlarge .sw-label-body { padding: 7.5px 10px 7.5px 14px; gap: 10px; }
-    .sw-label-card.sw-xlarge .sw-product-box { padding: 5px 10px; margin-bottom: 5.5px; border-left-width: 4.5px; }
-    .sw-label-card.sw-xlarge .sw-field-kicker { font-size: 7.2pt; }
-    .sw-label-card.sw-xlarge .sw-product-value { font-size: 20.5pt; }
-    .sw-label-card.sw-xlarge .sw-product-value.sw-prod-med { font-size: 16.5pt; }
-    .sw-label-card.sw-xlarge .sw-product-value.sw-prod-long { font-size: 13.8pt; }
-    .sw-label-card.sw-xlarge .sw-product-value.sw-prod-xlong { font-size: 11.6pt; -webkit-line-clamp: 3; }
+    .sw-label-card.sw-xlarge .sw-info-col { gap: 7px; }
+    .sw-label-card.sw-xlarge .sw-product-box { padding: 6.5px 11px; margin-bottom: 0; border-left-width: 4.5px; }
+    .sw-label-card.sw-xlarge .sw-field-kicker { font-size: 7.2pt; margin-bottom: 5px; }
+    .sw-label-card.sw-xlarge .sw-product-value { font-size: 20.5pt; line-height: 1.14; }
+    .sw-label-card.sw-xlarge .sw-product-value.sw-prod-med { font-size: 16pt; line-height: 1.3; }
+    .sw-label-card.sw-xlarge .sw-product-value.sw-prod-long { font-size: 13.4pt; line-height: 1.32; }
+    .sw-label-card.sw-xlarge .sw-product-value.sw-prod-xlong { font-size: 11.4pt; line-height: 1.3; -webkit-line-clamp: 3; }
     .sw-label-card.sw-xlarge .sw-date-rows { gap: 6px; }
     .sw-label-card.sw-xlarge .sw-date-row { padding: 5px 8px; }
     .sw-label-card.sw-xlarge .sw-date-label-vi { font-size: 8.6pt; }
