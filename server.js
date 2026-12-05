@@ -89,6 +89,7 @@ function createInitialDb() {
       logo_horizontal: null,
       logo_official: null
     },
+    labelConfig: null,
     updatedAt: new Date().toISOString()
   };
 }
@@ -115,6 +116,7 @@ function normalizeDbStructure(db) {
     db.quotes = db.quotes.filter(q => q && q.id !== 'q_default_001');
   }
   if (!db.customAssets) db.customAssets = { stamp: null, logo_horizontal: null, logo_official: null };
+  if (!db.labelConfig || typeof db.labelConfig !== 'object') db.labelConfig = null;
   if (Array.isArray(db.users)) {
     db.users = db.users.map(u => {
       const pin = String(u.pin || u.password || '1111');
@@ -355,6 +357,7 @@ function buildClientPayload(user, db) {
     quotes: visibleQuotes,
     staffStats: Array.from(staffMap.values()),
     customAssets: db.customAssets || { stamp: null, logo_horizontal: null, logo_official: null },
+    labelConfig: db.labelConfig || null,
     users: isAdmin
       ? db.users.map(u => ({
           id: u.id,
@@ -581,6 +584,79 @@ async function requestHandler(req, res) {
       }
     }
 
+    // 5b. Lưu cấu hình Bộ Tem Nhãn Sản Phẩm SANWAY lên máy chủ / Cloud DB để đồng bộ mọi máy
+    if (pathname === '/api/labels/save' && req.method === 'POST') {
+      try {
+        const rawBody = await readJsonBody(req);
+        const cfg = rawBody && rawBody.labelConfig && typeof rawBody.labelConfig === 'object'
+          ? rawBody.labelConfig
+          : null;
+
+        if (!cfg) {
+          db.labelConfig = null;
+        } else {
+          const allowedVisuals = new Set(['executive', 'shield', 'certificate']);
+          const allowedStampSources = new Set(['vector_sanway', 'company_crop', 'company_full', 'custom_upload', 'none']);
+          const allowedCutStyles = new Set(['solid', 'dashed', 'none']);
+          const mixedItems = Array.isArray(cfg.mixedItems)
+            ? cfg.mixedItems.slice(0, 40).map(it => ({
+                name: String((it && it.name) || 'BÌNH MT5').trim().slice(0, 120),
+                count: Math.max(1, Math.min(200, parseInt(it && it.count, 10) || 1))
+              }))
+            : [{ name: 'BÌNH MT5', count: 6 }, { name: 'BÌNH MFZL4', count: 6 }];
+
+          db.labelConfig = {
+            productName: String(cfg.productName || 'BÌNH MT5').trim().slice(0, 120),
+            mixedMode: Boolean(cfg.mixedMode),
+            mixedItems,
+            inspectDate: String(cfg.inspectDate || '').trim().slice(0, 20),
+            nextDate: String(cfg.nextDate || '').trim().slice(0, 20),
+            cycleMonths: Math.max(1, Math.min(60, parseInt(cfg.cycleMonths, 10) || 6)),
+            showNextDate: cfg.showNextDate !== false,
+            titleVi: String(cfg.titleVi || 'TEM KIỂM TRA').trim().slice(0, 80),
+            titleEn: String(cfg.titleEn || 'sanway.vn').trim().slice(0, 80),
+            visualStyle: allowedVisuals.has(cfg.visualStyle) ? cfg.visualStyle : 'executive',
+            showEmbossedLogo: cfg.showEmbossedLogo !== false,
+            showWatermark: cfg.showWatermark !== false,
+            watermarkOpacity: Math.max(3, Math.min(20, parseInt(cfg.watermarkOpacity, 10) || 10)),
+            stampSource: allowedStampSources.has(cfg.stampSource) ? cfg.stampSource : 'vector_sanway',
+            stampCenterText: String(cfg.stampCenterText || 'ĐÃ KIỂM TRA').trim().slice(0, 60),
+            stampBottomText: String(cfg.stampBottomText || 'TP. HẢI PHÒNG • PCCC').trim().slice(0, 80),
+            customStampDataUrl: typeof cfg.customStampDataUrl === 'string' && cfg.customStampDataUrl.startsWith('data:image/')
+              ? cfg.customStampDataUrl
+              : '',
+            stampDiameterMm: Math.max(14, Math.min(42, parseInt(cfg.stampDiameterMm, 10) || 31)),
+            stampOpacity: Math.max(45, Math.min(100, parseInt(cfg.stampOpacity, 10) || 74)),
+            stampMaxTilt: Math.max(4, Math.min(24, parseInt(cfg.stampMaxTilt, 10) || 14)),
+            stampRandomize: cfg.stampRandomize !== false,
+            stampSeed: parseInt(cfg.stampSeed, 10) || 4079,
+            companyName: String(cfg.companyName || 'CÔNG TY CỔ PHẦN SANWAY').trim().slice(0, 120),
+            companyHotline: String(cfg.companyHotline || '0936.888.666').trim().slice(0, 40),
+            companyEmail: String(cfg.companyEmail || 'sanway.pccc@gmail.com').trim().slice(0, 80),
+            showHotline: cfg.showHotline !== false,
+            showSerial: Boolean(cfg.showSerial),
+            sizePreset: String(cfg.sizePreset || '85x45').trim().slice(0, 20),
+            labelWidthMm: Math.max(45, Math.min(190, parseInt(cfg.labelWidthMm, 10) || 85)),
+            labelHeightMm: Math.max(24, Math.min(130, parseInt(cfg.labelHeightMm, 10) || 45)),
+            sheetCount: Math.max(1, Math.min(10, parseInt(cfg.sheetCount, 10) || 1)),
+            cutStyle: allowedCutStyles.has(cfg.cutStyle) ? cfg.cutStyle : 'solid',
+            updatedAt: new Date().toISOString(),
+            updatedBy: currentUser.name
+          };
+        }
+
+        await saveDatabase(db);
+        const dbMode = (KV_URL && KV_TOKEN) ? 'vercel-kv' : (IS_VERCEL ? 'vercel-tmp' : 'local-server');
+        return sendJson(res, 200, {
+          ok: true,
+          dbMode,
+          labelConfig: db.labelConfig
+        });
+      } catch (err) {
+        return sendJson(res, 400, { ok: false, error: 'Không thể lưu cấu hình tem nhãn!' });
+      }
+    }
+
     // Các API bên dưới bắt buộc phải có quyền Admin
     if (!isAdmin) {
       return sendJson(res, 403, { ok: false, error: 'Chỉ Admin mới có quyền thực hiện thao tác quản trị này!' });
@@ -742,6 +818,9 @@ async function requestHandler(req, res) {
         db.catalog = imported.catalog;
         if (Array.isArray(imported.quotes)) db.quotes = imported.quotes;
         if (imported.customAssets) db.customAssets = imported.customAssets;
+        if (imported.labelConfig && typeof imported.labelConfig === 'object') {
+          db.labelConfig = imported.labelConfig;
+        }
         if (Array.isArray(imported.users) && imported.users.length > 0) {
           db.users = imported.users.map(u => {
             const p = String(u.pin || u.password || '1111').trim();

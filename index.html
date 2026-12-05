@@ -2451,12 +2451,20 @@
                 <div class="flex flex-wrap items-center gap-2">
                   <h2 class="text-sm sm:text-base font-black text-[#0F172A] tracking-tight">Bộ Thiết Kế & In Tem Nhãn Sản Phẩm SANWAY</h2>
                   <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-red-50 text-[#D62828] border border-red-200">Logo Nổi • Logo Chìm • Con Dấu</span>
+                  <span id="labelSyncStatusBadge" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 inline-flex items-center gap-1">
+                    <i class="fa-solid fa-cloud-check text-[9px]"></i>
+                    <span>Tự động đồng bộ</span>
+                  </span>
                 </div>
-                <p class="text-xs text-slate-500 mt-0.5">Tùy chỉnh tên phương tiện, ngày kiểm tra, phong cách nhận diện SANWAY và in trực tiếp ra giấy Decal A4 sắc nét</p>
+                <p class="text-xs text-slate-500 mt-0.5">Tùy chỉnh tên phương tiện, ngày kiểm tra, phong cách nhận diện SANWAY — cấu hình tự động lưu chung cho mọi máy</p>
               </div>
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="saveLabelConfigToServerNow(true)" class="px-3.5 py-2.5 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-extrabold transition flex items-center gap-1.5">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                <span>Lưu cấu hình chung</span>
+              </button>
               <button type="button" onclick="resetLabelConfigToDefault()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 text-xs font-bold transition flex items-center gap-1.5">
                 <i class="fa-solid fa-rotate-left"></i>
                 <span>Mặc định</span>
@@ -3209,6 +3217,12 @@
         masterData.systemHealth = payload.systemHealth;
       }
       if (payload.customAssets) masterData.customAssets = payload.customAssets;
+      if (payload.labelConfig && typeof payload.labelConfig === 'object') {
+        masterData.labelConfig = payload.labelConfig;
+        if (typeof applyServerLabelConfig === 'function') {
+          applyServerLabelConfig(payload.labelConfig);
+        }
+      }
       if (Array.isArray(payload.users)) {
         masterData.users = payload.users;
       } else {
@@ -4993,6 +5007,7 @@
           company: masterData.company,
           catalog: masterData.catalog,
           customAssets: masterData.customAssets,
+          labelConfig: masterData.labelConfig || (typeof labelConfig !== 'undefined' ? labelConfig : null),
           updatedAt: masterData.updatedAt
         };
         const res = await fetch(endpoint, {
@@ -5023,6 +5038,12 @@
           masterData.company = payload.company;
           masterData.catalog = payload.catalog;
           if (payload.customAssets) masterData.customAssets = payload.customAssets;
+          if (payload.labelConfig && typeof payload.labelConfig === 'object') {
+            masterData.labelConfig = payload.labelConfig;
+            if (typeof applyServerLabelConfig === 'function') {
+              applyServerLabelConfig(payload.labelConfig);
+            }
+          }
         }
       } catch (e) {
         console.warn('Không thể tải dữ liệu từ Cloud:', e);
@@ -6625,6 +6646,42 @@
     }
 
     let labelConfig = createDefaultLabelConfig();
+    let labelServerSyncTimer = null;
+
+    function updateLabelSyncBadge(state, detailText) {
+      const badge = document.getElementById('labelSyncStatusBadge');
+      if (!badge) return;
+      if (state === 'saving') {
+        badge.className = 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 inline-flex items-center gap-1';
+        badge.innerHTML = '<i class="fa-solid fa-arrows-rotate fa-spin text-[9px]"></i><span>Đang đồng bộ...</span>';
+      } else if (state === 'synced') {
+        badge.className = 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 inline-flex items-center gap-1';
+        badge.innerHTML = `<i class="fa-solid fa-cloud text-[9px]"></i><span>${escapeHtml(detailText || 'Đã đồng bộ mọi máy')}</span>`;
+      } else if (state === 'warn') {
+        badge.className = 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-300 inline-flex items-center gap-1';
+        badge.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-[9px]"></i><span>${escapeHtml(detailText || 'Lưu tạm (Chưa gắn Vercel KV)')}</span>`;
+      } else {
+        badge.className = 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 inline-flex items-center gap-1';
+        badge.innerHTML = `<i class="fa-solid fa-laptop text-[9px]"></i><span>${escapeHtml(detailText || 'Lưu cục bộ')}</span>`;
+      }
+    }
+
+    function applyServerLabelConfig(serverCfg) {
+      if (!serverCfg || typeof serverCfg !== 'object') return;
+      labelConfig = Object.assign(createDefaultLabelConfig(), serverCfg);
+      if (!Array.isArray(labelConfig.mixedItems) || !labelConfig.mixedItems.length) {
+        labelConfig.mixedItems = [{ name: 'BÌNH MT5', count: 6 }, { name: 'BÌNH MFZL4', count: 6 }];
+      }
+      try {
+        localStorage.setItem(STORAGE_KEY_LABELS, JSON.stringify(labelConfig));
+      } catch (e) {}
+      if (document.getElementById('labelProductName')) {
+        syncLabelInputsFromConfig();
+        renderMixedLabelRowsUI();
+        renderLabelsPreview();
+      }
+      updateLabelSyncBadge('synced', 'Đã đồng bộ từ máy chủ');
+    }
 
     function loadSavedLabelConfig() {
       try {
@@ -6634,17 +6691,91 @@
           if (parsed && typeof parsed === 'object') {
             labelConfig = Object.assign(createDefaultLabelConfig(), parsed);
             if (!Array.isArray(labelConfig.mixedItems) || !labelConfig.mixedItems.length) {
-              labelConfig.mixedItems = [{ name: 'BÌNH MT5', count: 7 }, { name: 'BÌNH MFZL4', count: 7 }];
+              labelConfig.mixedItems = [{ name: 'BÌNH MT5', count: 6 }, { name: 'BÌNH MFZL4', count: 6 }];
             }
           }
         }
       } catch (e) {}
     }
 
-    function saveLabelConfig() {
+    function saveLabelConfig(skipServerSync = false) {
       try {
         localStorage.setItem(STORAGE_KEY_LABELS, JSON.stringify(labelConfig));
       } catch (e) {}
+      if (typeof masterData !== 'undefined' && masterData) {
+        masterData.labelConfig = labelConfig;
+      }
+      if (!skipServerSync) {
+        scheduleSyncLabelConfigToServer();
+      }
+    }
+
+    function scheduleSyncLabelConfigToServer() {
+      if (typeof backendAvailable === 'undefined' || !backendAvailable || !authToken) return;
+      updateLabelSyncBadge('saving');
+      if (labelServerSyncTimer) clearTimeout(labelServerSyncTimer);
+      labelServerSyncTimer = setTimeout(() => {
+        saveLabelConfigToServerNow(false);
+      }, 650);
+    }
+
+    async function saveLabelConfigToServerNow(showFeedback = false) {
+      if (labelServerSyncTimer) {
+        clearTimeout(labelServerSyncTimer);
+        labelServerSyncTimer = null;
+      }
+      try {
+        localStorage.setItem(STORAGE_KEY_LABELS, JSON.stringify(labelConfig));
+      } catch (e) {}
+      if (typeof masterData !== 'undefined' && masterData) {
+        masterData.labelConfig = labelConfig;
+      }
+
+      if (typeof backendAvailable === 'undefined' || !backendAvailable || !authToken) {
+        updateLabelSyncBadge('local', 'Lưu trên trình duyệt');
+        if (showFeedback) {
+          showToast('Đã lưu cấu hình cục bộ trên máy này (chưa kết nối Backend Server).', true);
+        }
+        return;
+      }
+
+      updateLabelSyncBadge('saving');
+      try {
+        const res = await fetch('/api/labels/save', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${authToken}`
+          },
+          credentials: 'same-origin',
+          body: JSON.stringify({ labelConfig })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          updateLabelSyncBadge('local', 'Lỗi đồng bộ');
+          if (showFeedback) showToast(data.error || 'Không thể lưu cấu hình tem lên máy chủ!', true);
+          return;
+        }
+        if (data.labelConfig) {
+          masterData.labelConfig = data.labelConfig;
+        }
+        if (data.dbMode === 'vercel-tmp') {
+          updateLabelSyncBadge('warn', 'Server tạm (Nên bật Vercel KV)');
+          if (showFeedback) {
+            showToast('Đã lưu tạm trên Vercel Serverless — hãy bật Vercel KV / Upstash Redis trong Vercel để giữ cố định mọi máy!', true);
+          }
+        } else {
+          const modeLabel = data.dbMode === 'vercel-kv' ? 'Đã đồng bộ Cloud' : 'Đã đồng bộ máy chủ';
+          updateLabelSyncBadge('synced', modeLabel);
+          if (showFeedback) {
+            showToast('Đã lưu cấu hình tem chuẩn chung — mọi máy mở lên sẽ tự động đồng bộ!');
+          }
+        }
+        pushToCloudStorageIfConfigured(false);
+      } catch (err) {
+        updateLabelSyncBadge('local', 'Mất kết nối máy chủ');
+        if (showFeedback) showToast('Lỗi kết nối máy chủ khi lưu cấu hình tem!', true);
+      }
     }
 
     function formatIsoToVNDate(isoStr) {
