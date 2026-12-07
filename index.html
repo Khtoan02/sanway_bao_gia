@@ -479,7 +479,7 @@
       width: 210mm;
       height: 297mm;
       max-height: 297mm;
-      padding: 6.5mm 7mm;
+      padding: 5mm 6mm;
       background: #FFFFFF;
       box-shadow: 0 12px 32px -6px rgba(15, 23, 42, 0.28), 0 4px 12px -2px rgba(15, 23, 42, 0.14);
       position: relative;
@@ -1168,28 +1168,29 @@
     @media print {
       .label-a4-scale-wrapper {
         width: 210mm !important;
-        height: 296.5mm !important;
+        height: 292mm !important;
+        max-height: 292mm !important;
         margin: 0 !important;
         padding: 0 !important;
         overflow: hidden !important;
         display: block !important;
-        page-break-after: always !important;
-        break-after: page !important;
+        page-break-after: auto !important;
+        break-after: auto !important;
         page-break-inside: avoid !important;
         break-inside: avoid !important;
       }
-      .label-a4-scale-wrapper:last-child {
-        page-break-after: auto !important;
-        break-after: auto !important;
+      .label-a4-scale-wrapper:not(:last-child) {
+        page-break-after: always !important;
+        break-after: page !important;
       }
       .label-a4-page {
         transform: none !important;
         transform-origin: top left !important;
         width: 210mm !important;
-        height: 296.5mm !important;
-        max-height: 296.5mm !important;
+        height: 292mm !important;
+        max-height: 292mm !important;
         margin: 0 !important;
-        padding: 6.5mm 7mm !important;
+        padding: 4.5mm 6mm !important;
         box-sizing: border-box !important;
         box-shadow: none !important;
         border: none !important;
@@ -2874,16 +2875,13 @@
                 </div>
 
                 <div>
-                  <label class="erp-label text-[11px]">Chọn cỡ tem chuẩn (từ tem Mini phụ kiện → Bình PCCC → Tủ & Máy bơm)</label>
+                  <label class="erp-label text-[11px]">Chọn cỡ tem chuẩn (Bố cục lưới 2×6 • 12 tem trọn vẹn 1 tờ A4)</label>
                   <select id="labelSizePreset" onchange="onLabelSizePresetChanged()" class="erp-input text-xs font-bold cursor-pointer">
-                    <option value="50x28">50 × 28 mm — Siêu nhỏ Mini / Đầu báo, van (27 tem / A4 • 3×9)</option>
-                    <option value="62x32">62 × 32 mm — Nhỏ gọn 3 cột / Nút nhấn, còi (24 tem / A4 • 3×8)</option>
-                    <option value="63x42">63 × 42 mm — Nhỏ vừa 3 cột / Dấu 28mm (18 tem / A4 • 3×6)</option>
-                    <option value="75x38">75 × 38 mm — Gọn 2 cột / Bình MT3, MFZL4 (14 tem / A4 • 2×7)</option>
+                    <option value="65x34">65 × 34 mm — Nhỏ gọn / Đầu báo, nút nhấn (12 tem / A4 • 2×6)</option>
+                    <option value="75x38">75 × 38 mm — Vừa gọn / Bình MT3, MFZL4 (12 tem / A4 • 2×6)</option>
+                    <option value="80x42">80 × 42 mm — Tiêu chuẩn vừa / Bình 4kg–8kg (12 tem / A4 • 2×6)</option>
                     <option value="85x45" selected>85 × 45 mm — Chuẩn bình PCCC & Dấu DN 31mm (12 tem / A4 • 2×6)</option>
-                    <option value="95x52">95 × 52 mm — Cỡ lớn / Dấu 36mm thoáng (10 tem / A4 • 2×5)</option>
-                    <option value="95x66">95 × 66 mm — Cỡ đại / Tủ chữa cháy, tủ trung tâm (8 tem / A4 • 2×4)</option>
-                    <option value="140x65">140 × 65 mm — Tem bảng lớn / Máy bơm, tủ điện (4 tem / A4 • 1×4)</option>
+                    <option value="92x45">92 × 45 mm — Bản rộng tối đa 2×6 / Tủ, van (12 tem / A4 • 2×6)</option>
                     <option value="custom">Tùy chỉnh tự do Rộng × Cao (mm)...</option>
                   </select>
                 </div>
@@ -6999,15 +6997,15 @@
       return `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}`;
     }
 
-    // Tính số cột × hàng tối ưu trên tờ A4 (210 × 297 mm, lề in an toàn 7mm trái/phải, 6.5mm trên/dưới)
+    // Tính số cột × hàng tối ưu trên tờ A4 (Bố cục chuẩn 2×6 = 12 tem/tờ, nằm trọn vẹn trong 1 trang A4 không break trang)
     function computeA4GridMetrics(wMm, hMm) {
       const w = Math.max(45, Math.min(190, Number(wMm) || 85));
       const h = Math.max(24, Math.min(130, Number(hMm) || 45));
-      const gap = (w <= 64 || h <= 34) ? 2.0 : (h >= 45 && h <= 48 ? 1.6 : 2.8);
-      const usableW = 196;
-      const usableH = 284;
-      const cols = Math.max(1, Math.floor((usableW + gap) / (w + gap)));
-      const rows = Math.max(1, Math.floor((usableH + gap) / (h + gap)));
+      const gap = (h >= 44) ? 1.4 : ((w <= 68 || h <= 35) ? 2.0 : 2.2);
+      const usableW = 198;
+      const usableH = 282;
+      const cols = Math.min(2, Math.max(1, Math.floor((usableW + gap) / (w + gap))));
+      const rows = Math.min(6, Math.max(1, Math.floor((usableH + gap) / (h + gap))));
       return { w, h, gap, cols, rows, perPage: cols * rows };
     }
 
@@ -7165,7 +7163,9 @@
       setVal('labelCompanyEmail', labelConfig.companyEmail || 'sanway.pccc@gmail.com');
       setChk('labelShowHotline', labelConfig.showHotline);
       setChk('labelShowSerial', labelConfig.showSerial);
-      setVal('labelSizePreset', labelConfig.sizePreset || '85x45');
+      const validPresets = ['65x34', '75x38', '80x42', '85x45', '92x45', 'custom'];
+      const normalizedPreset = validPresets.includes(labelConfig.sizePreset) ? labelConfig.sizePreset : 'custom';
+      setVal('labelSizePreset', normalizedPreset);
       setVal('labelWidthMm', String(labelConfig.labelWidthMm || 85));
       setVal('labelHeightMm', String(labelConfig.labelHeightMm || 45));
       setVal('labelSheetCount', String(labelConfig.sheetCount));
@@ -7229,16 +7229,13 @@
       const presetEl = document.getElementById('labelSizePreset');
       const preset = presetEl ? presetEl.value : '85x45';
       labelConfig.sizePreset = preset;
-      // [widthMm, heightMm, suggestedStampDiameterMm]
+      // [widthMm, heightMm, suggestedStampDiameterMm] — Toàn bộ các cỡ chuẩn xếp gọn 2×6 (12 tem/A4)
       const map = {
-        '50x28':  [50, 28, 17],
-        '62x32':  [62, 32, 21],
-        '63x42':  [63, 42, 28],
-        '75x38':  [75, 38, 26],
-        '85x45':  [85, 45, 31],
-        '95x52':  [95, 52, 36],
-        '95x66':  [95, 66, 36],
-        '140x65': [140, 65, 36]
+        '65x34': [65, 34, 22],
+        '75x38': [75, 38, 26],
+        '80x42': [80, 42, 29],
+        '85x45': [85, 45, 31],
+        '92x45': [92, 45, 31]
       };
       if (map[preset]) {
         labelConfig.labelWidthMm = map[preset][0];
@@ -7262,7 +7259,7 @@
       labelConfig.labelWidthMm = Math.max(45, Math.min(190, parseInt(wEl?.value || '85', 10) || 85));
       labelConfig.labelHeightMm = Math.max(24, Math.min(130, parseInt(hEl?.value || '45', 10) || 45));
       const key = `${labelConfig.labelWidthMm}x${labelConfig.labelHeightMm}`;
-      const known = ['50x28', '62x32', '63x42', '75x38', '85x45', '95x52', '95x66', '140x65'];
+      const known = ['65x34', '75x38', '80x42', '85x45', '92x45'];
       labelConfig.sizePreset = known.includes(key) ? key : 'custom';
       const presetEl = document.getElementById('labelSizePreset');
       if (presetEl) presetEl.value = labelConfig.sizePreset;
@@ -8001,6 +7998,7 @@
 
       const styleEl = document.querySelector('head style');
       const mainStyleText = styleEl ? styleEl.textContent : '';
+      const isSingleSheet = (pages.length === 1);
 
       // Clone từng trang A4 nguyên bản không dính transform scale hay wrapper ngoài của giao diện ERP
       // Đồng thời đổi blob: URL về data:image/ gốc để 100% ảnh Logo nổi, Logo chìm & Con dấu luôn in sắc nét trên mọi trình duyệt (Chrome/Edge/Safari)
@@ -8036,9 +8034,10 @@
       padding: 0 !important;
       width: 210mm !important;
       min-height: 0 !important;
-      height: auto !important;
+      height: ${isSingleSheet ? '292mm' : 'auto'} !important;
+      ${isSingleSheet ? 'max-height: 292mm !important;' : ''}
       background: #FFFFFF !important;
-      overflow: visible !important;
+      overflow: ${isSingleSheet ? 'hidden' : 'visible'} !important;
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
     }
@@ -8050,13 +8049,14 @@
     }
     .print-sheet-item {
       width: 210mm !important;
-      height: 296.5mm !important;
+      height: 292mm !important;
+      max-height: 292mm !important;
       margin: 0 !important;
       padding: 0 !important;
       overflow: hidden !important;
       display: block !important;
-      page-break-after: always !important;
-      break-after: page !important;
+      page-break-after: ${isSingleSheet ? 'auto' : 'always'} !important;
+      break-after: ${isSingleSheet ? 'auto' : 'page'} !important;
       page-break-inside: avoid !important;
       break-inside: avoid !important;
     }
@@ -8068,18 +8068,18 @@
       transform: none !important;
       transform-origin: top left !important;
       width: 210mm !important;
-      height: 296.5mm !important;
-      max-height: 296.5mm !important;
+      height: 292mm !important;
+      max-height: 292mm !important;
       margin: 0 !important;
-      padding: 6.5mm 7mm !important;
+      padding: 4.5mm 6mm !important;
       box-sizing: border-box !important;
       box-shadow: none !important;
       border: none !important;
       border-radius: 0 !important;
       background: #FFFFFF !important;
-      overflow: hidden !important;
       page-break-after: auto !important;
       break-after: auto !important;
+      overflow: hidden !important;
     }
   </style>
 </head>
