@@ -407,10 +407,15 @@
 
       @page {
         size: A4 portrait;
-        margin: 0;
+        margin: 0 !important;
       }
 
       tr { page-break-inside: avoid; }
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 0 !important;
     }
 
     .custom-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
@@ -455,10 +460,10 @@
       .a4-page-scale-wrapper .a4-page {
         transform: none !important;
         width: 210mm !important;
-        height: 297mm !important;
-        max-height: 297mm !important;
+        height: 294mm !important;
+        max-height: 294mm !important;
         margin: 0 auto !important;
-        padding: 20mm 15mm 24mm 30mm !important;
+        padding: 18mm 15mm 20mm 28mm !important;
       }
     }
 
@@ -6622,7 +6627,104 @@
       });
     }
 
-    function handlePrint() {
+    function buildIsolatedQuotationPrintHtml() {
+      const container = document.getElementById('pagesContainer');
+      const pages = container ? Array.from(container.querySelectorAll('.a4-page')) : [];
+      if (!pages.length) return '';
+
+      const allStylesHtml = Array.from(document.querySelectorAll('head style'))
+        .map(s => `<style>${s.textContent}</style>`)
+        .join('\n');
+
+      const sheetsHtml = pages.map(page => {
+        const clone = page.cloneNode(true);
+        clone.style.transform = '';
+        clone.style.transformOrigin = '';
+        clone.querySelectorAll('img').forEach(img => {
+          const curSrc = img.getAttribute('src') || '';
+          if (typeof blobToDataUrlCache !== 'undefined' && blobToDataUrlCache.has(curSrc)) {
+            img.setAttribute('src', blobToDataUrlCache.get(curSrc));
+          }
+        });
+        return `<div class="print-quote-sheet">${clone.outerHTML}</div>`;
+      }).join('');
+
+      const quoteCode = document.getElementById('inputQuoteCode')?.value?.trim() || 'BGSW';
+
+      return `<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Bao_Gia_${escapeHtml(quoteCode).replace(/[^a-zA-Z0-9_-]/g, '_')}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap" rel="stylesheet">
+  ${allStylesHtml}
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0 !important;
+    }
+    html, body {
+      margin: 0 !important;
+      padding: 0 !important;
+      width: 210mm !important;
+      min-height: 0 !important;
+      height: auto !important;
+      background: #FFFFFF !important;
+      overflow: visible !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    *, *::before, *::after {
+      box-sizing: border-box !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      color-adjust: exact !important;
+    }
+    .print-quote-sheet {
+      width: 210mm !important;
+      height: 294mm !important;
+      max-height: 294mm !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+      display: block !important;
+      page-break-after: always !important;
+      break-after: page !important;
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
+    }
+    .print-quote-sheet:last-child {
+      page-break-after: auto !important;
+      break-after: auto !important;
+    }
+    .print-quote-sheet .a4-page {
+      transform: none !important;
+      transform-origin: top left !important;
+      width: 210mm !important;
+      height: 294mm !important;
+      max-height: 294mm !important;
+      margin: 0 !important;
+      padding: 18mm 15mm 20mm 28mm !important;
+      box-sizing: border-box !important;
+      box-shadow: none !important;
+      border: none !important;
+      border-radius: 0 !important;
+      background: #FFFFFF !important;
+      page-break-after: auto !important;
+      break-after: auto !important;
+      overflow: hidden !important;
+    }
+  </style>
+</head>
+<body>
+  ${sheetsHtml}
+</body>
+</html>`;
+    }
+
+    async function handlePrint() {
       if (!isCurrentQuoteSaved) {
         showToast('Vui lòng nhấn "Lưu & Tạo Báo Giá" trước khi in để tránh tạo báo giá mà không lưu lại!', true);
         return;
@@ -6631,11 +6733,54 @@
         switchTab('form');
       }
       renderPreview(true);
-      resetA4ScaleForPrint();
-      setTimeout(() => {
+
+      const printHtml = buildIsolatedQuotationPrintHtml();
+      if (!printHtml) {
+        showToast('Chưa có trang báo giá A4 nào để in!', true);
+        return;
+      }
+
+      const oldFrame = document.getElementById('sanwayIsolatedQuotePrintFrame');
+      if (oldFrame) oldFrame.remove();
+
+      const iframe = document.createElement('iframe');
+      iframe.id = 'sanwayIsolatedQuotePrintFrame';
+      iframe.setAttribute('aria-hidden', 'true');
+      iframe.style.cssText = 'position:fixed;right:0;bottom:0;width:210mm;height:297mm;border:0;opacity:0;pointer-events:none;z-index:-1;';
+      document.body.appendChild(iframe);
+
+      const doc = iframe.contentDocument || iframe.contentWindow.document;
+      doc.open();
+      doc.write(printHtml);
+      doc.close();
+
+      try {
+        const imgs = Array.from(doc.images || []);
+        await Promise.all(imgs.map(img => img.complete
+          ? Promise.resolve()
+          : new Promise(res => { img.onload = res; img.onerror = res; setTimeout(res, 1500); })
+        ));
+        if (doc.fonts && doc.fonts.ready) {
+          await Promise.race([doc.fonts.ready, new Promise(res => setTimeout(res, 900))]);
+        }
+      } catch (e) {}
+
+      await new Promise(res => setTimeout(res, 100));
+
+      const win = iframe.contentWindow;
+      const cleanup = () => {
+        setTimeout(() => {
+          if (iframe.parentNode) iframe.remove();
+        }, 1200);
+      };
+      if (win) {
+        win.onafterprint = cleanup;
+        win.focus();
+        win.print();
+      } else {
         window.print();
-        setTimeout(() => updateMobileA4Scale(), 300);
-      }, 250);
+        cleanup();
+      }
     }
 
     function formatVND(number) {
