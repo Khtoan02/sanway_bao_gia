@@ -5745,11 +5745,23 @@
           </div>
         `;
 
+        const hasNote = Boolean(item.note && String(item.note).trim() !== '');
+        const noteBlockHtml = (isItemActive || hasNote) ? `
+          <div class="mt-1.5 flex items-center gap-1.5">
+            <span class="text-[10px] font-bold text-[#D62828] shrink-0 flex items-center gap-1" title="Ghi chú riêng cho báo giá này (in ra cột Ghi chú trên A4)">
+              <i class="fa-regular fa-note-sticky"></i>
+              <span>Ghi chú:</span>
+            </span>
+            <input type="text" value="${escapeHtml(item.note || '')}" placeholder="Nhập ghi chú riêng cho khách hàng này..." oninput="updateItemNoteLive(${index}, this.value)" class="w-full text-[11px] text-slate-700 bg-white border border-red-200/90 focus:border-[#D62828] focus:ring-1 focus:ring-red-100 focus:outline-none rounded-md px-2 py-0.5 transition">
+          </div>
+        ` : '';
+
         tr.innerHTML = `
           <td class="py-2.5 px-3 min-w-0">
             <div class="text-xs sm:text-[13px] font-bold ${isItemActive ? 'text-[#0F172A]' : 'text-slate-700'} leading-tight">${escapeHtml(item.name)}</div>
             ${item.name_en ? `<div class="text-[11px] italic text-slate-400 leading-tight mt-0.5">${escapeHtml(item.name_en)}</div>` : ''}
             ${(catFilter === 'ALL' || searchTxt) ? `<div class="text-[10px] font-medium text-slate-400 mt-0.5">${escapeHtml(item.category)}</div>` : ''}
+            ${noteBlockHtml}
           </td>
           <td class="py-2.5 px-2 text-center w-20">
             <span class="text-xs text-slate-700 font-bold bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200">${escapeHtml(item.unit)}</span>
@@ -5893,6 +5905,13 @@
       scheduleLivePreview();
     }
 
+    function updateItemNoteLive(index, value) {
+      if (!itemsData[index]) return;
+      itemsData[index].note = value;
+      setQuoteSavedState(false);
+      scheduleLivePreview();
+    }
+
     function updateItemField(index, field, value) {
       if ((field === 'price' || field === 'name' || field === 'unit' || field === 'category' || field === 'name_en' || field === 'price_maintenance' || field === 'price_new') && !isManagerRole()) {
         showToast('Nhân viên Sale chỉ được phép cập nhật Số lượng và Ghi chú!', true);
@@ -5951,6 +5970,7 @@
           item.qty_maintenance = 0;
           item.qty_new = 0;
           item.quantity = 0;
+          item.note = '';
         }
       });
       setQuoteSavedState(false);
